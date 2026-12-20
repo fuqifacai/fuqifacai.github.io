@@ -101,6 +101,9 @@ works:
       summary: "探索人类和 AI 如何面对宇宙星辰与内心的作品站点，分享视频、图片、三维星空、地球与梅西耶天体等内容。",
       summary_en: "A works site about how people and AI face the stars and the inner life, sharing videos, images, a 3D sky, Earth, and Messier objects.",
       href: "https://www.2video.cn",
+      image: "/img/works/2video.jpg",
+      domain: "2video.cn",
+      domain_en: "2video.cn",
     },
     {
       title: "逆熵绘梦",
@@ -110,6 +113,9 @@ works:
       summary: "中文 AI 助手网站，支持对话问答、图片与文档提问、知识库与实时搜索、对话生图、字形绘梦、网页翻译、看图识字与改图，以及 PDF 处理。",
       summary_en: "A Chinese AI assistant site for chat Q&A, questions with images and documents, a knowledge base and live search, image generation in chat, 字形绘梦, web translation, OCR and image editing, and PDF tools.",
       href: "https://www.51garena.com",
+      image: "/img/works/51garena.jpg",
+      domain: "51garena.com",
+      domain_en: "51garena.com",
     },
     {
       title: "F小游戏平台",
@@ -119,6 +125,9 @@ works:
       summary: "提供 HTML5 小游戏，以及 FC 红白机与街机模拟器，手机、电脑和微信里点开即可游玩。",
       summary_en: "HTML5 mini games, plus FC and arcade emulators, playable on phones, computers, and WeChat.",
       href: "https://www.51arena.com",
+      image: "/img/works/51arena.jpg",
+      domain: "51arena.com",
+      domain_en: "51arena.com",
     },
     {
       title: "字形绘梦",
@@ -128,6 +137,9 @@ works:
       summary: "微信 AIGC 小程序，可用于免费生成插图，并提供绘声等数字人相关能力。",
       summary_en: "A WeChat AIGC mini program for free illustration, with digital-human features such as 绘声.",
       href: "https://www.shxcj.com/archives/category/allinovation/phototalk",
+      image: "/img/works/zixing.jpg",
+      domain: "微信小程序",
+      domain_en: "WeChat mini program",
     },
     {
       title: "青龙云渲染",
@@ -137,6 +149,9 @@ works:
       summary: "基于 WebRTC 的云渲染系统，相关架构笔记与《WebRTC技术揭秘》可在本站阅读。",
       summary_en: "A cloud rendering system based on WebRTC. Related architecture notes and WebRTC技术揭秘 can be read on this site.",
       href: "https://www.shxcj.com/archives/category/allinovation/innovation",
+      image: "/img/works/qinglong.jpg",
+      domain: "WebRTC 架构",
+      domain_en: "WebRTC architecture",
     },
     {
       title: "SylATAD",
@@ -146,5 +161,8 @@ works:
       summary: "由 XDataverse 演进而来的数据库管理一体化工具，覆盖关系型与向量数据库。",
       summary_en: "An all-in-one database management tool evolved from XDataverse, covering relational and vector databases.",
       href: "/2025/01/13/%E9%87%8D%E6%96%B0%E8%B5%B7%E8%88%AA-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%AE%A1%E7%90%86%E4%B8%80%E4%BD%93%E5%8C%96%E5%B7%A5%E5%85%B7SylATAD/",
+      image: "/img/works/sylatad.jpg",
+      domain: "本站文章",
+      domain_en: "On this site",
     },
   ]

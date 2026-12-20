@@ -3,13 +3,15 @@ Ramendeus
 # 基础信息
 
 
+南开大学MBA,投身于软件研发行业20多年，主攻三维引擎，云渲染，游戏研发，数字孪生，AIGC领域。
+
 我主要做三维引擎、WebRTC 和游戏研发。平时会碰到实时渲染、流式传输和游戏交互这些具体问题，也把实践过程写成技术笔记。
 
 E-mail:Chris@51arena.com
 
 主打平台
 
-AI 图文与课程: <a href="https://www.2img.ai">2img.ai</a>
+AIGC 站点: <a href="https://www.2img.ai">2img.ai</a>
 
 物间锋娅: <a href="https://www.2video.cn">2video.cn</a>
 

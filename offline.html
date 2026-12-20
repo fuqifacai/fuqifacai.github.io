@@ -1,16 +1,18 @@
 ---
 layout: default
-title: Offline
+title: 离线
 hide-in-nav: true
 description: "阅读过的页面可以在离线时访问哦 ;)"
 header-img: "img/404-bg.jpg"
 permalink: /offline.html
 ---
 
-
-<!-- Page Header -->
 {% include intro-header.html type="page" %}
 
-<script>
-	document.body.classList.add('page-fullscreen');
-</script>
+<section class="section">
+    <div class="wrap empty-state">
+        <h2>当前处于离线状态</h2>
+        <p>已经打开过的页面仍可继续阅读。网络恢复后刷新即可。</p>
+        <a class="btn btn-primary" href="{{ '/' | relative_url }}">返回首页</a>
+    </div>
+</section>

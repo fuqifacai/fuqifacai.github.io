@@ -1,9 +1,10 @@
 {% if site.friends %}
-<hr>
-<h5>FRIENDS</h5>
-<ul class="list-inline">
-  {% for friend in site.friends %}
-  <li><a href="{{friend.href}}">{{friend.title}}</a></li>
-  {% endfor %}
-</ul>
+<section class="side-card">
+    <h2>相关站点</h2>
+    <ul class="friend-list">
+        {% for friend in site.friends %}
+        <li><a href="{{ friend.href }}" target="_blank" rel="noopener noreferrer">{{ friend.title }}</a></li>
+        {% endfor %}
+    </ul>
+</section>
 {% endif %}

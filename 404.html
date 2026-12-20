@@ -7,10 +7,15 @@ header-img: "img/404-bg.jpg"
 permalink: /404.html
 ---
 
+{% include intro-header.html type="page" short=true %}
 
-<!-- Page Header -->
-{% include intro-header.html type="page" short='true' %}
-
-<script>
-	document.body.classList.add('page-fullscreen');
-</script>
+<section class="section">
+    <div class="wrap empty-state">
+        <h2>页面不存在</h2>
+        <p>你访问的地址没有对应内容。可以回到首页，或从归档里继续浏览。</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ '/' | relative_url }}">返回首页</a>
+            <a class="btn btn-ghost" href="{{ '/archive/' | relative_url }}">查看归档</a>
+        </div>
+    </div>
+</section>

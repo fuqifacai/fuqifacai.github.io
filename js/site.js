@@ -1,0 +1,303 @@
+(function () {
+  var root = document.documentElement;
+  var searchData = null;
+  var searchPromise = null;
+
+  function $(selector, scope) {
+    return (scope || document).querySelector(selector);
+  }
+
+  function $all(selector, scope) {
+    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+  }
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+  }
+
+  function initTheme() {
+    var toggle = $("[data-theme-toggle]");
+    if (!toggle) return;
+    toggle.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+  }
+
+  function initNav() {
+    var toggle = $("[data-nav-toggle]");
+    var nav = $("[data-nav]");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  function loadSearchData() {
+    if (searchData) return Promise.resolve(searchData);
+    if (searchPromise) return searchPromise;
+    searchPromise = fetch("/search.json")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        searchData = data;
+        return data;
+      });
+    return searchPromise;
+  }
+
+  function normalize(text) {
+    return String(text || "").toLowerCase();
+  }
+
+  function renderSearch(query) {
+    var box = $("[data-search-results]");
+    if (!box) return;
+    var q = normalize(query).trim();
+    if (!q) {
+      box.innerHTML = "<p>输入关键词开始搜索。</p>";
+      return;
+    }
+    loadSearchData().then(function (posts) {
+      var hits = posts.filter(function (post) {
+        return [post.title, post.subtitle, post.tags, post.content].some(function (field) {
+          return normalize(field).indexOf(q) !== -1;
+        });
+      }).slice(0, 30);
+      if (!hits.length) {
+        box.innerHTML = "<p>没有找到相关文章。</p>";
+        return;
+      }
+      box.innerHTML = hits.map(function (post) {
+        return '<a class="search-hit" href="' + post.url + '"><strong>' +
+          escapeHtml(post.title) + "</strong><span>" +
+          escapeHtml(post.date || "") + (post.tags ? " · " + escapeHtml(post.tags) : "") +
+          "</span></a>";
+      }).join("");
+    }).catch(function () {
+      box.innerHTML = "<p>搜索索引加载失败，请稍后重试。</p>";
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initSearch() {
+    var overlay = $("[data-search]");
+    var openBtn = $("[data-search-open]");
+    var closeBtn = $("[data-search-close]");
+    var input = $("[data-search-input]");
+    if (!overlay || !openBtn || !input) return;
+
+    function open() {
+      overlay.hidden = false;
+      input.focus();
+      loadSearchData();
+      renderSearch(input.value);
+    }
+    function close() {
+      overlay.hidden = true;
+    }
+
+    openBtn.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (event) {
+      if (event.target === overlay) close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        open();
+      }
+    });
+    input.addEventListener("input", function () {
+      renderSearch(input.value);
+    });
+  }
+
+  function initLazyImages() {
+    $all("img").forEach(function (img, index) {
+      if (!img.hasAttribute("loading") && index > 0) img.setAttribute("loading", "lazy");
+      if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
+    });
+  }
+
+  function readingStats(text) {
+    var cleaned = String(text || "").replace(/\s+/g, " ").trim();
+    var cjk = (cleaned.match(/[\u4e00-\u9fff]/g) || []).length;
+    var words = cleaned.replace(/[\u4e00-\u9fff]/g, " ").split(/\s+/).filter(Boolean).length;
+    var count = cjk + words;
+    var minutes = Math.max(1, Math.round(cjk / 400 + words / 220));
+    return { count: count, minutes: minutes };
+  }
+
+  function initReadingMeta() {
+    var meta = $("[data-reading-meta]");
+    var article = $(".article-main .prose");
+    if (!meta || !article) return;
+    var stats = readingStats(article.innerText);
+    var countEl = $("[data-word-count]", meta);
+    var timeEl = $("[data-read-time]", meta);
+    if (countEl) countEl.textContent = stats.count + " 字";
+    if (timeEl) timeEl.textContent = "约 " + stats.minutes + " 分钟";
+  }
+
+  function initCodeCopy() {
+    $all(".prose pre").forEach(function (pre) {
+      if (pre.querySelector(".copy-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "复制";
+      btn.addEventListener("click", function () {
+        var code = pre.innerText.replace(/^复制\n?/, "");
+        var done = function () {
+          btn.textContent = "已复制";
+          setTimeout(function () { btn.textContent = "复制"; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () {});
+        } else {
+          var area = document.createElement("textarea");
+          area.value = code;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+          done();
+        }
+      });
+      pre.appendChild(btn);
+    });
+  }
+
+  function initToc() {
+    var panel = $("[data-toc]");
+    var body = $("[data-toc-body]");
+    var article = $(".article-main .prose");
+    var toggle = $("[data-toc-toggle]");
+    if (!panel || !body || !article) return;
+    var headings = $all("h2, h3, h4", article);
+    if (!headings.length) {
+      panel.hidden = true;
+      return;
+    }
+    body.innerHTML = headings.map(function (heading, index) {
+      if (!heading.id) heading.id = "section-" + (index + 1);
+      return '<a class="toc-' + heading.tagName.toLowerCase() + '" href="#' + heading.id + '">' +
+        escapeHtml(heading.textContent) + "</a>";
+    }).join("");
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var collapsed = panel.classList.toggle("is-collapsed");
+        toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      });
+    }
+
+    var links = $all("a", body);
+    function updateActive() {
+      var current = links[0];
+      headings.forEach(function (heading, index) {
+        if (heading.getBoundingClientRect().top <= 120) current = links[index];
+      });
+      links.forEach(function (link) { link.classList.toggle("active", link === current); });
+    }
+    document.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
+  }
+
+  function initBackToTop() {
+    var btn = $(".back-to-top");
+    if (!btn) return;
+    function sync() {
+      btn.hidden = window.scrollY < 400;
+    }
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+
+  function initArchive() {
+    var tags = $("[data-archive-tags]");
+    var list = $("[data-archive-list]");
+    if (!tags || !list) return;
+    var buttons = $all("[data-tag]", tags);
+    var items = $all(".archive-item", list);
+    var years = $all(".archive-year", list);
+
+    function apply(tag) {
+      buttons.forEach(function (btn) {
+        btn.classList.toggle("is-active", (btn.getAttribute("data-tag") || "") === tag);
+      });
+      items.forEach(function (item) {
+        var itemTags = (item.getAttribute("data-tags") || "").split(",").map(function (value) {
+          return value.trim();
+        });
+        var show = !tag || itemTags.indexOf(tag) !== -1;
+        item.classList.toggle("is-hidden", !show);
+      });
+      years.forEach(function (year) {
+        var visible = $all(".archive-item", year).some(function (item) {
+          return !item.classList.contains("is-hidden");
+        });
+        year.classList.toggle("is-hidden", !visible);
+      });
+      var url = new URL(window.location.href);
+      if (tag) url.searchParams.set("tag", tag);
+      else url.searchParams.delete("tag");
+      history.replaceState(null, "", url.pathname + url.search);
+    }
+
+    tags.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-tag]");
+      if (!btn) return;
+      apply(btn.getAttribute("data-tag") || "");
+    });
+
+    var initial = new URLSearchParams(window.location.search).get("tag") || "";
+    apply(initial);
+  }
+
+  function initLang() {
+    var select = $("[data-lang-select]");
+    var zh = $(".zh.post-container");
+    var en = $(".en.post-container");
+    if (!select || !zh || !en) return;
+    function render() {
+      var lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
+      select.value = lang;
+      zh.classList.toggle("active", lang === "zh");
+      en.classList.toggle("active", lang === "en");
+    }
+    select.addEventListener("change", function () {
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", select.value);
+      window.location.search = url.searchParams.toString();
+    });
+    render();
+  }
+
+  initTheme();
+  initNav();
+  initSearch();
+  initLazyImages();
+  initReadingMeta();
+  initCodeCopy();
+  initToc();
+  initBackToTop();
+  initArchive();
+  initLang();
+})();

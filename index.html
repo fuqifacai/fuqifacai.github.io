@@ -1,46 +1,42 @@
 ---
-layout: page
+layout: home
 description: "「莫愁千里路，自有到来风」"
 ---
 
 {% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
+<article class="post-card">
+    <a href="{{ post.url | relative_url }}">
+        <h3>{{ post.title }}</h3>
         {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
+        <p class="post-subtitle">{{ post.subtitle }}</p>
         {% endif %}
-        <div class="post-content-preview">
+        <p class="post-excerpt">
             {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
+                {{ post.content | strip_html | truncate: 180 }}
             {% else %}
-                {{ post.content | strip_html | truncate:200 }}
+                {{ post.content | strip_html | truncate: 120 }}
             {% endif %}
-        </div>
+        </p>
     </a>
     <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
+        {{ post.date | date: "%Y-%m-%d" }}
+        {% if post.tags.size > 0 %}
+        · {{ post.tags | join: " / " }}
+        {% endif %}
     </p>
-</div>
-<hr>
+</article>
 {% endfor %}
 
-<!-- Pager -->
 {% if paginator.total_pages > 1 %}
-<ul class="pager">
+<nav class="pager" aria-label="分页">
     {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
+    <a href="{{ paginator.previous_page_path | relative_url }}">← 较新文章</a>
+    {% else %}
+    <span></span>
     {% endif %}
+    <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
     {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
+    <a href="{{ paginator.next_page_path | relative_url }}">较旧文章 →</a>
     {% endif %}
-</ul>
+</nav>
 {% endif %}

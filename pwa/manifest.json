@@ -1,19 +1,22 @@
 {
-  "name": "Hux Blog",
-  "short_name": "Hux Blog",
-  "description": "About an engineer & designer who loves web.",
-  "icons": [{
-    "src": "icons/128.png",
-    "sizes": "128x128",
-    "type": "image/png"
-  }, {
-    "src": "icons/512.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }],
-  "background_color": "#fff",
-  "theme_color": "#000",
+  "name": "拉达曼迪斯 | Ramendeus Studio",
+  "short_name": "拉达曼迪斯",
+  "description": "明月清风谁与共 高山流水少知音",
+  "icons": [
+    {
+      "src": "icons/128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "background_color": "#f6f1e8",
+  "theme_color": "#1c1915",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait"
+  "lang": "zh-CN"
 }

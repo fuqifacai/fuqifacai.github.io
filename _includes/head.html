@@ -7,24 +7,25 @@
     {% if page.layout == 'post' %}
         {% assign meta_description = page.excerpt | default: page.content | strip_html | strip_newlines | truncate: 160 %}
     {% endif %}
+    {% assign seo_title_en = site.SEOTitle_en | default: 'Ramendeus | Ramendeus Studio' %}
     {% if page.url == '/about/' %}
       {% assign title_zh = '关于 · ' | append: site.SEOTitle %}
-      {% assign title_en = 'About · ' | append: site.SEOTitle %}
+      {% assign title_en = 'About · ' | append: seo_title_en %}
       {% assign desc_zh = page.description %}
       {% assign desc_en = 'If the peach blossom spring is in the heart, anywhere can be a landscape of water and clouds.' %}
     {% elsif page.url == '/archive/' %}
       {% assign title_zh = '归档 · ' | append: site.SEOTitle %}
-      {% assign title_en = 'Archive · ' | append: site.SEOTitle %}
+      {% assign title_en = 'Archive · ' | append: seo_title_en %}
       {% assign desc_zh = page.description %}
       {% assign desc_en = 'Archive' %}
     {% elsif page.url == '/404.html' %}
       {% assign title_zh = '404 · ' | append: site.SEOTitle %}
-      {% assign title_en = '404 · ' | append: site.SEOTitle %}
+      {% assign title_en = '404 · ' | append: seo_title_en %}
       {% assign desc_zh = page.description %}
       {% assign desc_en = 'You arrived in good spirits, but the system returned silence.' %}
     {% elsif page.url == '/offline.html' %}
       {% assign title_zh = '离线 · ' | append: site.SEOTitle %}
-      {% assign title_en = 'Offline · ' | append: site.SEOTitle %}
+      {% assign title_en = 'Offline · ' | append: seo_title_en %}
       {% assign desc_zh = page.description %}
       {% assign desc_en = 'Pages you have already opened can still be read offline.' %}
     {% elsif page.layout == 'post' %}
@@ -34,7 +35,7 @@
       {% assign desc_en = meta_description %}
     {% else %}
       {% assign title_zh = site.SEOTitle %}
-      {% assign title_en = site.SEOTitle %}
+      {% assign title_en = seo_title_en %}
       {% assign desc_zh = page.description | default: site.description %}
       {% assign desc_en = 'Do not worry about the long road; the wind will come when it is time.' %}
     {% endif %}

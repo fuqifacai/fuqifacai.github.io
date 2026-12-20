@@ -1,6 +1,7 @@
 # Site settings
 title: 拉达曼迪斯
 SEOTitle: 拉达曼迪斯 | Ramendeus Studio
+SEOTitle_en: Ramendeus | Ramendeus Studio
 header-img: img/home-bg.jpg
 email: chris@51arena.com
 description: "明月清风谁与共 高山流水少知音"
@@ -95,7 +96,7 @@ works:
   [
     {
       title: "物间锋娅",
-      title_en: "物间锋娅",
+      title_en: "2video.cn",
       kicker: "2video.cn",
       kicker_en: "2video.cn",
       summary: "探索人类和 AI 如何面对宇宙星辰与内心的作品站点，分享视频、图片、三维星空、地球与梅西耶天体等内容。",
@@ -107,7 +108,7 @@ works:
     },
     {
       title: "逆熵绘梦",
-      title_en: "逆熵绘梦",
+      title_en: "AntiEntropy",
       kicker: "中文 AI 助手",
       kicker_en: "Chinese AI assistant",
       summary: "中文 AI 助手网站，支持对话问答、图片与文档提问、知识库与实时搜索、对话生图、字形绘梦、网页翻译、看图识字与改图，以及 PDF 处理。",
@@ -119,7 +120,7 @@ works:
     },
     {
       title: "F小游戏平台",
-      title_en: "F Mini-Game Platform",
+      title_en: "FGames",
       kicker: "浏览器即玩",
       kicker_en: "Play in the browser",
       summary: "提供 HTML5 小游戏，以及 FC 红白机与街机模拟器，手机、电脑和微信里点开即可游玩。",

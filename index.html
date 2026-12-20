@@ -6,11 +6,11 @@ description: "「莫愁千里路，自有到来风」"
 {% for post in paginator.posts %}
 <article class="post-card">
     <a href="{{ post.url | relative_url }}">
-        <h3>{{ post.title }}</h3>
+        <h3 lang="zh-CN">{{ post.title }}</h3>
         {% if post.subtitle %}
         <p class="post-subtitle">{{ post.subtitle }}</p>
         {% endif %}
-        <p class="post-excerpt">
+        <p class="post-excerpt" lang="zh-CN">
             {% if post.lang == 'en' %}
                 {{ post.content | strip_html | truncate: 180 }}
             {% else %}
@@ -18,7 +18,7 @@ description: "「莫愁千里路，自有到来风」"
             {% endif %}
         </p>
     </a>
-    <p class="post-meta">
+    <p class="post-meta" lang="zh-CN">
         {{ post.date | date: "%Y-%m-%d" }}
         {% if post.tags.size > 0 %}
         · {{ post.tags | join: " / " }}
@@ -30,13 +30,13 @@ description: "「莫愁千里路，自有到来风」"
 {% if paginator.total_pages > 1 %}
 <nav class="pager" aria-label="分页">
     {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | relative_url }}">← 较新文章</a>
+    <a href="{{ paginator.previous_page_path | relative_url }}"><span class="i18n-zh">← 较新文章</span><span class="i18n-en">← Newer posts</span></a>
     {% else %}
     <span></span>
     {% endif %}
-    <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+    <span><span class="i18n-zh">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span><span class="i18n-en">Page {{ paginator.page }} of {{ paginator.total_pages }}</span></span>
     {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | relative_url }}">较旧文章 →</a>
+    <a href="{{ paginator.next_page_path | relative_url }}"><span class="i18n-zh">较旧文章 →</span><span class="i18n-en">Older posts →</span></a>
     {% endif %}
 </nav>
 {% endif %}

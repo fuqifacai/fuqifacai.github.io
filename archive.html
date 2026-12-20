@@ -11,9 +11,9 @@ permalink: /archive/
 <section class="section">
     <div class="wrap">
         <div class="archive-toolbar">
-            <p>按标签筛选，或按年份浏览全部文章。</p>
+            <p><span class="i18n-zh">按标签筛选，或按年份浏览全部文章。</span><span class="i18n-en">Filter by tag, or browse all posts by year.</span></p>
             <div class="tags archive-tags" data-archive-tags>
-                <button class="tag tag-button--all is-active" type="button" data-tag="">全部 <sup>{{ site.posts.size }}</sup></button>
+                <button class="tag tag-button--all is-active" type="button" data-tag=""><span class="i18n-zh">全部</span><span class="i18n-en">All</span> <sup>{{ site.posts.size }}</sup></button>
                 {% capture tags %}
                 {% for tag in site.tags %}
                 <button type="button" data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
@@ -52,7 +52,7 @@ permalink: /archive/
                 <article class="archive-item" data-tags="{{ raw_tags | escape }}">
                     <a href="{{ article.url | relative_url }}">
                         <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%m-%d" }}</time>
-                        <h3>{{ article.title }}</h3>
+                        <h3 lang="zh-CN">{{ article.title }}</h3>
                     </a>
                 </article>
                 {% if forloop.last %}</section>{% endif %}

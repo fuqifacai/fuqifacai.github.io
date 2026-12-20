@@ -3,12 +3,12 @@
     <li><a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS">RSS</a></li>
     {% endif %}
     {% if site.zhihu_username %}
-    <li><a href="https://www.zhihu.com/people/{{ site.zhihu_username }}" target="_blank" rel="noopener noreferrer">知乎</a></li>
+    <li><a href="https://www.zhihu.com/people/{{ site.zhihu_username }}" target="_blank" rel="noopener noreferrer"><span class="i18n-zh">知乎</span><span class="i18n-en">Zhihu</span></a></li>
     {% endif %}
     {% if site.github_username %}
     <li><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
     {% endif %}
     {% if site.email %}
-    <li><a href="mailto:{{ site.email }}">邮件</a></li>
+    <li><a href="mailto:{{ site.email }}"><span class="i18n-zh">邮件</span><span class="i18n-en">Email</span></a></li>
     {% endif %}
 </ul>

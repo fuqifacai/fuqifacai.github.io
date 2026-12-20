@@ -7,18 +7,24 @@ layout: default
         <div class="hero-copy">
             <p class="eyebrow">3D Engine · WebRTC · Game Dev</p>
             <h1>{{ site.title }}</h1>
-            <p class="hero-lead">三维引擎、WebRTC 与游戏研发</p>
-            <p class="hero-about">我主要做三维引擎、WebRTC 和游戏研发。关心实时画面怎样呈现，音视频和交互怎样稳定传到另一端，以及一套游戏系统怎样真正跑起来。</p>
+            <p class="hero-lead"><span class="i18n-zh">三维引擎、WebRTC 与游戏研发</span><span class="i18n-en">3D engines, WebRTC, and game development</span></p>
+            <p class="hero-about">
+                <span class="i18n-zh">我主要做三维引擎、WebRTC 和游戏研发。关心实时画面怎样呈现，音视频和交互怎样稳定传到另一端，以及一套游戏系统怎样真正跑起来。</span>
+                <span class="i18n-en">I mainly work on 3D engines, WebRTC, and game development. I care about how real-time images are presented, how audio, video, and interaction reach the other side reliably, and how a game system actually runs.</span>
+            </p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">了解我</a>
-                <a class="btn btn-ghost" href="{{ '/archive/' | relative_url }}">浏览文章</a>
+                <a class="btn btn-primary" href="{{ '/about/' | relative_url }}"><span class="i18n-zh">了解我</span><span class="i18n-en">About me</span></a>
+                <a class="btn btn-ghost" href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">浏览文章</span><span class="i18n-en">Browse posts</span></a>
             </div>
         </div>
         <aside class="hero-card">
             {% if site.sidebar-avatar %}
             <img class="hero-avatar" src="{{ site.sidebar-avatar }}" alt="{{ site.title }}" width="96" height="96">
             {% endif %}
-            <p class="hero-motto">{{ site.sidebar-about-description }}</p>
+            <p class="hero-motto">
+                <span class="i18n-zh">{{ site.sidebar-about-description }}</span>
+                <span class="i18n-en">{{ site.sidebar-about-description-en }}</span>
+            </p>
             <p class="hero-mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
             {% include sns-links.html %}
         </aside>
@@ -29,15 +35,15 @@ layout: default
 <section class="section">
     <div class="wrap">
         <div class="section-head">
-            <h2>作品与项目</h2>
-            <p>正在维护或持续更新的项目入口。</p>
+            <h2><span class="i18n-zh">作品与项目</span><span class="i18n-en">Works and projects</span></h2>
+            <p><span class="i18n-zh">正在维护或持续更新的项目入口。</span><span class="i18n-en">Projects that are being maintained or updated.</span></p>
         </div>
         <div class="work-grid">
             {% for work in site.works %}
             <a class="work-card" href="{% if work.href contains '://' %}{{ work.href }}{% else %}{{ work.href | relative_url }}{% endif %}" {% if work.href contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                <span class="work-kicker">{{ work.kicker }}</span>
-                <h3>{{ work.title }}</h3>
-                <p>{{ work.summary }}</p>
+                <span class="work-kicker"><span class="i18n-zh">{{ work.kicker }}</span><span class="i18n-en">{{ work.kicker_en | default: work.kicker }}</span></span>
+                <h3><span class="i18n-zh">{{ work.title }}</span><span class="i18n-en">{{ work.title_en | default: work.title }}</span></h3>
+                <p><span class="i18n-zh">{{ work.summary }}</span><span class="i18n-en">{{ work.summary_en | default: work.summary }}</span></p>
             </a>
             {% endfor %}
         </div>
@@ -49,8 +55,8 @@ layout: default
     <div class="wrap home-layout">
         <div class="post-list">
             <div class="section-head">
-                <h2>最新文章</h2>
-                <a href="{{ '/archive/' | relative_url }}">全部归档</a>
+                <h2><span class="i18n-zh">最新文章</span><span class="i18n-en">Latest posts</span></h2>
+                <a href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">全部归档</span><span class="i18n-en">Full archive</span></a>
             </div>
             {{ content }}
         </div>

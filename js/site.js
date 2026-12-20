@@ -15,6 +15,74 @@
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
+  function currentLang() {
+    return root.getAttribute("data-lang") === "en" ? "en" : "zh";
+  }
+
+  function t(zh, en) {
+    return currentLang() === "en" ? en : zh;
+  }
+
+  function applyLang(lang, persist) {
+    var next = lang === "en" ? "en" : "zh";
+    root.setAttribute("data-lang", next);
+    root.setAttribute("lang", next === "en" ? "en" : "zh-CN");
+    if (persist) {
+      try { localStorage.setItem("lang", next); } catch (e) {}
+    }
+    var title = document.querySelector("title");
+    if (title) {
+      var nextTitle = title.getAttribute(next === "en" ? "data-title-en" : "data-title-zh");
+      if (nextTitle) title.textContent = nextTitle;
+    }
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+      var nextDesc = desc.getAttribute(next === "en" ? "data-desc-en" : "data-desc-zh");
+      if (nextDesc) desc.setAttribute("content", nextDesc);
+    }
+    $all("[data-aria-zh]").forEach(function (el) {
+      el.setAttribute("aria-label", next === "en" ? el.getAttribute("data-aria-en") : el.getAttribute("data-aria-zh"));
+    });
+    $all("[data-placeholder-zh]").forEach(function (el) {
+      el.setAttribute("placeholder", next === "en" ? el.getAttribute("data-placeholder-en") : el.getAttribute("data-placeholder-zh"));
+    });
+    var back = $("[data-back-to-top]");
+    if (back) back.setAttribute("aria-label", t("回到顶部", "Back to top"));
+    var select = $("[data-lang-select]");
+    if (select) select.value = next;
+    var zh = $(".zh.post-container");
+    var en = $(".en.post-container");
+    if (zh && en) {
+      zh.classList.toggle("active", next === "zh");
+      en.classList.toggle("active", next === "en");
+    }
+    initReadingMeta();
+    $all(".copy-btn").forEach(function (btn) {
+      if (btn.getAttribute("data-copied") === "1") btn.textContent = t("已复制", "Copied");
+      else btn.textContent = t("复制", "Copy");
+    });
+    var searchInput = $("[data-search-input]");
+    if (searchInput && $("[data-search]") && !$("[data-search]").hidden) renderSearch(searchInput.value);
+  }
+
+  function initLangSwitch() {
+    var toggle = $("[data-lang-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = currentLang() === "en" ? "zh" : "en";
+        applyLang(next, true);
+        var url = new URL(window.location.href);
+        url.searchParams.set("lang", next);
+        history.replaceState(null, "", url.pathname + url.search);
+      });
+    }
+    var query = new URLSearchParams(window.location.search).get("lang");
+    if (query === "zh" || query === "en") {
+      try { localStorage.setItem("lang", query); } catch (e) {}
+    }
+    applyLang(currentLang(), false);
+  }
+
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     try { localStorage.setItem("theme", theme); } catch (e) {}
@@ -59,7 +127,7 @@
     if (!box) return;
     var q = normalize(query).trim();
     if (!q) {
-      box.innerHTML = "<p>输入关键词开始搜索。</p>";
+      box.innerHTML = "<p>" + t("输入关键词开始搜索。", "Type a keyword to search.") + "</p>";
       return;
     }
     loadSearchData().then(function (posts) {
@@ -69,7 +137,7 @@
         });
       }).slice(0, 30);
       if (!hits.length) {
-        box.innerHTML = "<p>没有找到相关文章。</p>";
+        box.innerHTML = "<p>" + t("没有找到相关文章。", "No matching posts.") + "</p>";
         return;
       }
       box.innerHTML = hits.map(function (post) {
@@ -79,7 +147,7 @@
           "</span></a>";
       }).join("");
     }).catch(function () {
-      box.innerHTML = "<p>搜索索引加载失败，请稍后重试。</p>";
+      box.innerHTML = "<p>" + t("搜索索引加载失败，请稍后重试。", "The search index failed to load. Please try again.") + "</p>";
     });
   }
 
@@ -148,8 +216,8 @@
     var stats = readingStats(article.innerText);
     var countEl = $("[data-word-count]", meta);
     var timeEl = $("[data-read-time]", meta);
-    if (countEl) countEl.textContent = stats.count + " 字";
-    if (timeEl) timeEl.textContent = "约 " + stats.minutes + " 分钟";
+    if (countEl) countEl.textContent = currentLang() === "en" ? stats.count + " characters" : stats.count + " 字";
+    if (timeEl) timeEl.textContent = currentLang() === "en" ? "About " + stats.minutes + " min read" : "约 " + stats.minutes + " 分钟";
   }
 
   function initCodeCopy() {
@@ -158,12 +226,16 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "copy-btn";
-      btn.textContent = "复制";
+      btn.textContent = t("复制", "Copy");
       btn.addEventListener("click", function () {
-        var code = pre.innerText.replace(/^复制\n?/, "");
+        var code = pre.innerText.replace(/^(复制|Copy)\n?/, "");
         var done = function () {
-          btn.textContent = "已复制";
-          setTimeout(function () { btn.textContent = "复制"; }, 1500);
+          btn.setAttribute("data-copied", "1");
+          btn.textContent = t("已复制", "Copied");
+          setTimeout(function () {
+            btn.removeAttribute("data-copied");
+            btn.textContent = t("复制", "Copy");
+          }, 1500);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(done).catch(function () {});
@@ -273,25 +345,18 @@
 
   function initLang() {
     var select = $("[data-lang-select]");
-    var zh = $(".zh.post-container");
-    var en = $(".en.post-container");
-    if (!select || !zh || !en) return;
-    function render() {
-      var lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
-      select.value = lang;
-      zh.classList.toggle("active", lang === "zh");
-      en.classList.toggle("active", lang === "en");
-    }
+    if (!select) return;
     select.addEventListener("change", function () {
+      applyLang(select.value, true);
       var url = new URL(window.location.href);
       url.searchParams.set("lang", select.value);
-      window.location.search = url.searchParams.toString();
+      history.replaceState(null, "", url.pathname + url.search);
     });
-    render();
   }
 
   initTheme();
   initNav();
+  initLangSwitch();
   initSearch();
   initLazyImages();
   initReadingMeta();

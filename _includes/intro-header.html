@@ -21,7 +21,7 @@
             <a class="tag" href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>
             {% endfor %}
         </div>
-        <h1>{{ page.title }}</h1>
+        <h1 lang="zh-CN">{{ page.title }}</h1>
         {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
         <p class="article-byline">
             {{ page.author | default: site.title }}
@@ -35,8 +35,34 @@
 <header class="page-hero{% if include.short %} is-short{% endif %}" style="--hero-image: url('{{ header_image_url }}')">
     <div class="page-hero-mask"></div>
     <div class="wrap">
-        <h1>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</h1>
-        {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+        <h1>
+            {% if page.url == '/about/' %}
+              <span class="i18n-zh">关于</span><span class="i18n-en">About</span>
+            {% elsif page.url == '/archive/' %}
+              <span class="i18n-zh">归档</span><span class="i18n-en">Archive</span>
+            {% elsif page.url == '/offline.html' %}
+              <span class="i18n-zh">离线</span><span class="i18n-en">Offline</span>
+            {% elsif page.title %}
+              {{ page.title }}
+            {% else %}
+              {{ site.title }}
+            {% endif %}
+        </h1>
+        {% if page.description %}
+        <p>
+            {% if page.url == '/about/' %}
+              <span class="i18n-zh">{{ page.description }}</span><span class="i18n-en">If the peach blossom spring is in the heart, anywhere can be a landscape of water and clouds.</span>
+            {% elsif page.url == '/archive/' %}
+              <span class="i18n-zh">{{ page.description }}</span><span class="i18n-en">Archive</span>
+            {% elsif page.url == '/404.html' %}
+              <span class="i18n-zh">{{ page.description }}</span><span class="i18n-en">You arrived in good spirits, but the system returned silence.</span>
+            {% elsif page.url == '/offline.html' %}
+              <span class="i18n-zh">{{ page.description }}</span><span class="i18n-en">Pages you have already opened can still be read offline.</span>
+            {% else %}
+              {{ page.description }}
+            {% endif %}
+        </p>
+        {% endif %}
     </div>
 </header>
 {% endif %}

@@ -1,10 +1,10 @@
 <div class="search-overlay" data-search hidden>
     <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
         <div class="search-dialog-head">
-            <h2 id="search-title">搜索文章</h2>
-            <button class="icon-btn" type="button" data-search-close aria-label="关闭搜索">✕</button>
+            <h2 id="search-title"><span class="i18n-zh">搜索文章</span><span class="i18n-en">Search posts</span></h2>
+            <button class="icon-btn" type="button" data-search-close aria-label="关闭搜索" data-aria-zh="关闭搜索" data-aria-en="Close search">✕</button>
         </div>
-        <input type="search" id="search-input" data-search-input placeholder="输入标题、标签或正文关键词" autocomplete="off">
+        <input type="search" id="search-input" data-search-input placeholder="输入标题、标签或正文关键词" data-placeholder-zh="输入标题、标签或正文关键词" data-placeholder-en="Search titles, tags, or post text" autocomplete="off">
         <div id="search-results" class="search-results" data-search-results></div>
     </div>
 </div>

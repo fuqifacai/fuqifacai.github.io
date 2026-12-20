@@ -7,7 +7,38 @@
     {% if page.layout == 'post' %}
         {% assign meta_description = page.excerpt | default: page.content | strip_html | strip_newlines | truncate: 160 %}
     {% endif %}
-    <meta name="description" content="{{ meta_description | strip_html | escape }}">
+    {% if page.url == '/about/' %}
+      {% assign title_zh = '关于 · ' | append: site.SEOTitle %}
+      {% assign title_en = 'About · ' | append: site.SEOTitle %}
+      {% assign desc_zh = page.description %}
+      {% assign desc_en = 'If the peach blossom spring is in the heart, anywhere can be a landscape of water and clouds.' %}
+    {% elsif page.url == '/archive/' %}
+      {% assign title_zh = '归档 · ' | append: site.SEOTitle %}
+      {% assign title_en = 'Archive · ' | append: site.SEOTitle %}
+      {% assign desc_zh = page.description %}
+      {% assign desc_en = 'Archive' %}
+    {% elsif page.url == '/404.html' %}
+      {% assign title_zh = '404 · ' | append: site.SEOTitle %}
+      {% assign title_en = '404 · ' | append: site.SEOTitle %}
+      {% assign desc_zh = page.description %}
+      {% assign desc_en = 'You arrived in good spirits, but the system returned silence.' %}
+    {% elsif page.url == '/offline.html' %}
+      {% assign title_zh = '离线 · ' | append: site.SEOTitle %}
+      {% assign title_en = 'Offline · ' | append: site.SEOTitle %}
+      {% assign desc_zh = page.description %}
+      {% assign desc_en = 'Pages you have already opened can still be read offline.' %}
+    {% elsif page.layout == 'post' %}
+      {% assign title_zh = page.title | append: ' · ' | append: site.SEOTitle %}
+      {% assign title_en = title_zh %}
+      {% assign desc_zh = meta_description %}
+      {% assign desc_en = meta_description %}
+    {% else %}
+      {% assign title_zh = site.SEOTitle %}
+      {% assign title_en = site.SEOTitle %}
+      {% assign desc_zh = page.description | default: site.description %}
+      {% assign desc_en = 'Do not worry about the long road; the wind will come when it is time.' %}
+    {% endif %}
+    <meta name="description" content="{{ meta_description | strip_html | escape }}" data-desc-zh="{{ desc_zh | default: meta_description | strip_html | escape }}" data-desc-en="{{ desc_en | default: meta_description | strip_html | escape }}">
     <meta name="keywords" content="{{ site.keyword | escape }}">
     <meta name="author" content="{{ page.author | default: site.author | default: site.title }}">
     <meta name="theme-color" content="{{ site.chrome-tab-theme-color }}">
@@ -30,7 +61,7 @@
         {% assign og_image = site.header-img | absolute_url %}
     {% endif %}
 
-    <title>{% if page.title %}{{ page.title }} · {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}</title>
+    <title data-title-zh="{{ title_zh | escape }}" data-title-en="{{ title_en | escape }}">{% if page.title %}{{ page.title }} · {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}</title>
     <link rel="canonical" href="{{ canonical_url }}">
 
     <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.SEOTitle }}{% endif %}">
@@ -67,6 +98,40 @@
           var theme = stored || 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        function isChinese(tag) {
+          return /^zh\b/i.test(String(tag || ''));
+        }
+        function detectLang() {
+          var query = new URLSearchParams(window.location.search).get('lang');
+          if (query === 'zh' || query === 'en') return query;
+          try {
+            var stored = localStorage.getItem('lang');
+            if (stored === 'zh' || stored === 'en') return stored;
+          } catch (e) {}
+          var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < list.length; i++) {
+            if (isChinese(list[i])) return 'zh';
+          }
+          return 'en';
+        }
+        var lang = detectLang();
+        var root = document.documentElement;
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+        var title = document.querySelector('title');
+        if (title) {
+          var nextTitle = title.getAttribute(lang === 'en' ? 'data-title-en' : 'data-title-zh');
+          if (nextTitle) title.textContent = nextTitle;
+        }
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc) {
+          var nextDesc = desc.getAttribute(lang === 'en' ? 'data-desc-en' : 'data-desc-zh');
+          if (nextDesc) desc.setAttribute('content', nextDesc);
+        }
       })();
     </script>
 

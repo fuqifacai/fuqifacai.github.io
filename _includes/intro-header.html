@@ -24,7 +24,7 @@
         <h1 lang="zh-CN">{{ page.title }}</h1>
         {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
         <p class="article-byline">
-            {{ page.author | default: site.title }}
+            {% if page.author %}{{ page.author }}{% else %}<span class="i18n-zh">拉达曼迪斯</span><span class="i18n-en">Ramendeus</span>{% endif %}
             · {{ page.date | date: "%Y-%m-%d" }}
         </p>
     </div>
@@ -45,7 +45,7 @@
             {% elsif page.title %}
               {{ page.title }}
             {% else %}
-              {{ site.title }}
+              <span class="i18n-zh">拉达曼迪斯</span><span class="i18n-en">Ramendeus</span>
             {% endif %}
         </h1>
         {% if page.description %}

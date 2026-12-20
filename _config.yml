@@ -160,9 +160,9 @@ works:
       kicker_en: "Database management tool",
       summary: "由 XDataverse 演进而来的数据库管理一体化工具，覆盖关系型与向量数据库。",
       summary_en: "An all-in-one database management tool evolved from XDataverse, covering relational and vector databases.",
-      href: "/2025/01/13/%E9%87%8D%E6%96%B0%E8%B5%B7%E8%88%AA-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%AE%A1%E7%90%86%E4%B8%80%E4%BD%93%E5%8C%96%E5%B7%A5%E5%85%B7SylATAD/",
+      href: "https://ramendeus.cn/zh/products/sylatad",
       image: "/img/works/sylatad.jpg",
-      domain: "本站文章",
-      domain_en: "On this site",
+      domain: "ramendeus.cn",
+      domain_en: "ramendeus.cn",
     },
   ]

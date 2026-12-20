@@ -63,6 +63,19 @@
     });
     var searchInput = $("[data-search-input]");
     if (searchInput && $("[data-search]") && !$("[data-search]").hidden) renderSearch(searchInput.value);
+    keepLangOnLinks(next);
+  }
+
+  function keepLangOnLinks(lang) {
+    $all("a[href]").forEach(function (anchor) {
+      var href = anchor.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || href.indexOf("mailto:") === 0 || href.indexOf("javascript:") === 0) return;
+      var url;
+      try { url = new URL(anchor.href, window.location.origin); } catch (e) { return; }
+      if (url.origin !== window.location.origin) return;
+      url.searchParams.set("lang", lang);
+      anchor.setAttribute("href", url.pathname + url.search + url.hash);
+    });
   }
 
   function initLangSwitch() {
@@ -75,10 +88,6 @@
         url.searchParams.set("lang", next);
         history.replaceState(null, "", url.pathname + url.search);
       });
-    }
-    var query = new URLSearchParams(window.location.search).get("lang");
-    if (query === "zh" || query === "en") {
-      try { localStorage.setItem("lang", query); } catch (e) {}
     }
     applyLang(currentLang(), false);
   }
@@ -330,6 +339,7 @@
       var url = new URL(window.location.href);
       if (tag) url.searchParams.set("tag", tag);
       else url.searchParams.delete("tag");
+      url.searchParams.set("lang", currentLang());
       history.replaceState(null, "", url.pathname + url.search);
     }
 

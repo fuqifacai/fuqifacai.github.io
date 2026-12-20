@@ -47,19 +47,13 @@
 
     {% assign canonical_path = page.url | replace: 'index.html', '' %}
     {% assign canonical_url = canonical_path | absolute_url %}
-    {% assign og_image = site.sidebar-avatar %}
-    {% if og_image contains '://' %}
-    {% else %}
-        {% assign og_image = og_image | absolute_url %}
-    {% endif %}
-    {% if page.header-img %}
+    {% assign og_image = '/img/og-cover.png' | absolute_url %}
+    {% if page.layout == 'post' and page.header-img %}
         {% if page.header-img contains '://' %}
             {% assign og_image = page.header-img %}
         {% else %}
             {% assign og_image = page.header-img | absolute_url %}
         {% endif %}
-    {% elsif site.header-img %}
-        {% assign og_image = site.header-img | absolute_url %}
     {% endif %}
 
     <title data-title-zh="{{ title_zh | escape }}" data-title-en="{{ title_en | escape }}">{% if page.title %}{{ page.title }} · {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}</title>
@@ -88,6 +82,7 @@
     <meta name="twitter:image" content="{{ og_image }}">
 
     <link rel="manifest" href="{{ '/pwa/manifest.json' | relative_url }}">
+    <link rel="icon" href="{{ '/img/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="shortcut icon" href="{{ '/img/favicon.ico' | relative_url }}">
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="{{ '/feed.xml' | absolute_url }}">
     <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | absolute_url }}">

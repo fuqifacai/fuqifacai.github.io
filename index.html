@@ -3,7 +3,7 @@ layout: home
 description: "「莫愁千里路，自有到来风」"
 ---
 
-{% for post in paginator.posts %}
+{% for post in site.posts limit: 5 %}
 <article class="post-card">
     <a href="{{ post.url | relative_url }}">
         <h3 lang="zh-CN">{{ post.title }}</h3>
@@ -26,17 +26,3 @@ description: "「莫愁千里路，自有到来风」"
     </p>
 </article>
 {% endfor %}
-
-{% if paginator.total_pages > 1 %}
-<nav class="pager" aria-label="分页">
-    {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | relative_url }}"><span class="i18n-zh">← 较新文章</span><span class="i18n-en">← Newer posts</span></a>
-    {% else %}
-    <span></span>
-    {% endif %}
-    <span><span class="i18n-zh">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span><span class="i18n-en">Page {{ paginator.page }} of {{ paginator.total_pages }}</span></span>
-    {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | relative_url }}"><span class="i18n-zh">较旧文章 →</span><span class="i18n-en">Older posts →</span></a>
-    {% endif %}
-</nav>
-{% endif %}

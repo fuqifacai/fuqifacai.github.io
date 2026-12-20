@@ -1,12 +1,12 @@
-const CACHE = 'ramendeus-portal-v2';
+const CACHE = 'ramendeus-portal-v3';
 const PRECACHE = [
   './',
   './offline.html',
   './css/site.css',
   './js/site.js',
   './img/favicon.ico',
-  './img/home-bg.jpg',
-  './img/404-bg.jpg'
+  './img/favicon.svg',
+  './img/og-cover.png'
 ];
 
 self.addEventListener('install', (event) => {

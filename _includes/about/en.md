@@ -5,7 +5,7 @@ Devoted to the software development industry for more than 20 years, focusing on
 
 I mainly work on 3D engines, WebRTC, and game development. The notes on this site come from real-time rendering, streaming systems, and the engineering behind playable games.
 
-Related sites: [2img.ai](https://www.2img.ai), [2video.cn](https://www.2video.cn), [AntiEntropy](https://www.51garena.com), [FGames](https://www.51arena.com).
+Related sites: [Ramendeus Studio](https://ramendeus.cn), [2video.cn](https://www.2video.cn), [AntiEntropy](https://www.51garena.com), [FGames](https://www.51arena.com).
 
 # Project Endorsement
 - Design and development of products such as console game Call of Duty (COD, the world's No. 1 FPS game),

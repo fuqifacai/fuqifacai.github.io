@@ -32,8 +32,7 @@
 {% endif %}
 
 {% if include.type == 'page' %}
-<header class="page-hero{% if include.short %} is-short{% endif %}" style="--hero-image: url('{{ header_image_url }}')">
-    <div class="page-hero-mask"></div>
+<header class="page-hero{% if include.short %} is-short{% endif %}">
     <div class="wrap">
         <h1>
             {% if page.url == '/about/' %}

@@ -10,12 +10,12 @@ permalink: /about/
 
 {% include multilingual-sel.html %}
 
-<div class="zh post-container active">
+<div class="zh post-container active" lang="zh-CN">
     {% capture about_zh %}{% include about/zh.md %}{% endcapture %}
     {{ about_zh | markdownify }}
 </div>
 
-<div class="en post-container">
+<div class="en post-container" lang="en">
     {% capture about_en %}{% include about/en.md %}{% endcapture %}
     {{ about_en | markdownify }}
 </div>

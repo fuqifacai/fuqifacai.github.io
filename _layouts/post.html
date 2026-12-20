@@ -16,7 +16,7 @@ layout: default
                 <span data-read-time></span>
             </div>
 
-            <div class="prose post-container{% if page.multilingual %} zh{% endif %}">
+            <div class="prose post-container{% if page.multilingual %} zh{% endif %}" lang="zh-CN">
                 {{ content }}
             </div>
 
@@ -28,17 +28,17 @@ layout: default
             </div>
             {% endif %}
 
-            <nav class="post-pager" aria-label="文章翻页">
+            <nav class="post-pager" aria-label="文章翻页" data-aria-zh="文章翻页" data-aria-en="Post pagination">
                 {% if page.previous.url %}
                 <a class="pager-link prev" href="{{ page.previous.url | relative_url }}">
-                    <span>上一篇</span>
-                    <strong>{{ page.previous.title }}</strong>
+                    <span><span class="i18n-zh">上一篇</span><span class="i18n-en">Previous</span></span>
+                    <strong lang="zh-CN">{{ page.previous.title }}</strong>
                 </a>
                 {% endif %}
                 {% if page.next.url %}
                 <a class="pager-link next" href="{{ page.next.url | relative_url }}">
-                    <span>下一篇</span>
-                    <strong>{{ page.next.title }}</strong>
+                    <span><span class="i18n-zh">下一篇</span><span class="i18n-en">Next</span></span>
+                    <strong lang="zh-CN">{{ page.next.title }}</strong>
                 </a>
                 {% endif %}
             </nav>
@@ -49,8 +49,8 @@ layout: default
 
         {% unless page.no-catalog %}
         <aside class="toc-panel" data-toc>
-            <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="true">目录</button>
-            <nav class="toc-body" data-toc-body aria-label="文章目录"></nav>
+            <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="true"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></button>
+            <nav class="toc-body" data-toc-body aria-label="文章目录" data-aria-zh="文章目录" data-aria-en="Post contents" lang="zh-CN"></nav>
         </aside>
         {% endunless %}
     </div>

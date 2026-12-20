@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'zh-CN' }}" data-theme="dark">
+<html lang="{{ site.lang | default: 'zh-CN' }}" data-theme="dark" data-lang="zh">
 {% include head.html %}
 <body class="page-{{ page.layout | default: 'default' }}{% if page.layout == 'post' or page.layout == 'keynote' %} is-article{% endif %}">
-    <a class="skip-link" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main"><span class="i18n-zh">跳到正文</span><span class="i18n-en">Skip to content</span></a>
     {% include nav.html %}
     {% include search.html %}
     <main id="main">
         {{ content }}
     </main>
     {% include footer.html %}
-    <button class="back-to-top" type="button" aria-label="回到顶部" hidden>↑</button>
+    <button class="back-to-top" type="button" data-back-to-top aria-label="回到顶部" hidden>↑</button>
     <script src="{{ '/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

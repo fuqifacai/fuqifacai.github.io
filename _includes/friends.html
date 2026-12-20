@@ -1,9 +1,9 @@
 {% if site.friends %}
 <section class="side-card">
-    <h2>相关站点</h2>
+    <h2><span class="i18n-zh">相关站点</span><span class="i18n-en">Related sites</span></h2>
     <ul class="friend-list">
         {% for friend in site.friends %}
-        <li><a href="{{ friend.href }}" target="_blank" rel="noopener noreferrer">{{ friend.title }}</a></li>
+        <li><a href="{{ friend.href }}" target="_blank" rel="noopener noreferrer"><span class="i18n-zh">{{ friend.title }}</span><span class="i18n-en">{{ friend.title_en | default: friend.title }}</span></a></li>
         {% endfor %}
     </ul>
 </section>

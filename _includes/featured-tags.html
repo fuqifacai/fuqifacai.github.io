@@ -1,6 +1,6 @@
 {% if site.featured-tags %}
 <section class="side-card">
-    <h2><a href="{{ '/archive/' | relative_url }}">标签</a></h2>
+    <h2><a href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">标签</span><span class="i18n-en">Tags</span></a></h2>
     <div class="tags">
         {% capture tags %}
         {% for tag in site.tags %}{% if tag[1].size > site.featured-condition-size %}

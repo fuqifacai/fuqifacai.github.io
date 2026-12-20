@@ -44,7 +44,7 @@ layout: default
             {% if work.href contains '://' %}{% assign work_external = true %}{% endif %}
             <a class="work-card" href="{% if work_external %}{{ work.href }}{% else %}{{ work.href | relative_url }}{% endif %}" {% if work_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
                 {% if work.image %}
-                <span class="work-media">
+                <span class="work-media{% if work.tone == 'light' %} is-light{% endif %}">
                     <img src="{{ work.image | relative_url }}" alt="{{ work.title | escape }}" width="1280" height="800" loading="lazy" decoding="async">
                 </span>
                 {% endif %}
@@ -64,12 +64,33 @@ layout: default
 </section>
 {% endif %}
 
+{% if site.featured_posts %}
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2><span class="i18n-zh">精选文章</span><span class="i18n-en">Featured posts</span></h2>
+            <a href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">查看全部归档 →</span><span class="i18n-en">View all in Archive →</span></a>
+        </div>
+        <div class="featured-grid">
+            {% for item in site.featured_posts %}
+            <a class="featured-card" href="{{ item.url | relative_url }}">
+                <span class="work-kicker"><span class="i18n-zh">{{ item.kicker }}</span><span class="i18n-en">{{ item.kicker_en }}</span></span>
+                <h3><span class="i18n-zh">{{ item.title }}</span><span class="i18n-en">{{ item.title_en }}</span></h3>
+                <p><span class="i18n-zh">{{ item.summary }}</span><span class="i18n-en">{{ item.summary_en }}</span></p>
+                <span class="featured-more"><span class="i18n-zh">阅读全文 →</span><span class="i18n-en">Read post →</span></span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
 <section class="section section-posts">
     <div class="wrap home-layout">
         <div class="post-list">
             <div class="section-head">
                 <h2><span class="i18n-zh">最新文章</span><span class="i18n-en">Latest posts</span></h2>
-                <a href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">全部归档</span><span class="i18n-en">Full archive</span></a>
+                <a href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">查看全部归档 →</span><span class="i18n-en">View all in Archive →</span></a>
             </div>
             {{ content }}
         </div>

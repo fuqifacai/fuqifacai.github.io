@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ramendeus">
+  <rect width="64" height="64" rx="14" fill="#050805"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12" fill="none" stroke="#7CFF4A" stroke-width="3"/>
+  <path fill="#7CFF4A" d="M20 16h16.2c7.1 0 11.6 3.8 11.6 9.7 0 4.4-2.4 7.6-6.5 9l7.6 13.3h-7.4L34.8 36H26.8v12H20V16zm6.8 6.2v8.2h8.4c3.2 0 5.1-1.6 5.1-4.1s-1.9-4.1-5.1-4.1h-8.4z"/>
+</svg>

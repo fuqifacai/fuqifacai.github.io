@@ -2,7 +2,7 @@
 title: 拉达曼迪斯
 SEOTitle: 拉达曼迪斯 | Ramendeus Studio
 SEOTitle_en: Ramendeus | Ramendeus Studio
-header-img: img/home-bg.jpg
+header-img: img/og-cover.png
 email: chris@51arena.com
 description: "明月清风谁与共 高山流水少知音"
 keyword: "字形绘梦 Ramendeus Studio Streaming WebRTC 青龙 青仓 AIGC RAG 大模型 C++ 编程 LLM AI Github AIAgent LLM RASD RA Studio"
@@ -22,8 +22,7 @@ github_username: fuqifacai
 # Build settings
 highlighter: rouge
 permalink: pretty
-paginate: 12
-paginate_path: "/page:num/"
+# Homepage shows a short latest-post list; the archive lists every post.
 exclude:
   [
     "less",
@@ -85,10 +84,10 @@ page-mathjax: false
 # Friends / platforms already listed in the original site
 friends:
   [
-    { title: "官网", title_en: "Official site", href: "https://2img.ai/" },
-    { title: "小网", title_en: "Mini site", href: "https://51arena.com/" },
-    { title: "平台", title_en: "Platform", href: "https://ai.51arena.com/" },
-    { title: "白泽修图", title_en: "Baize Photo Editing", href: "https://baize.51arena.com/" },
+    { title: "Ramendeus Studio", title_en: "Ramendeus Studio", href: "https://ramendeus.cn/" },
+    { title: "物间锋娅", title_en: "2video.cn", href: "https://www.2video.cn/" },
+    { title: "逆熵绘梦", title_en: "AntiEntropy", href: "https://www.51garena.com/" },
+    { title: "F小游戏平台", title_en: "FGames", href: "https://www.51arena.com/" },
   ]
 
 # Works grounded in live project sites, about pages, and published posts
@@ -112,7 +111,7 @@ works:
       kicker: "中文 AI 助手",
       kicker_en: "Chinese AI assistant",
       summary: "中文 AI 助手网站，支持对话问答、图片与文档提问、知识库与实时搜索、对话生图、字形绘梦、网页翻译、看图识字与改图，以及 PDF 处理。",
-      summary_en: "A Chinese AI assistant site for chat Q&A, questions with images and documents, a knowledge base and live search, image generation in chat, 字形绘梦, web translation, OCR and image editing, and PDF tools.",
+      summary_en: "A Chinese AI assistant site for chat Q&A, questions with images and documents, a knowledge base and live search, image generation in chat, AI illustration, web translation, OCR and image editing, and PDF tools.",
       href: "https://www.51garena.com",
       image: "/img/works/51garena.jpg",
       domain: "51garena.com",
@@ -132,13 +131,14 @@ works:
     },
     {
       title: "字形绘梦",
-      title_en: "字形绘梦",
+      title_en: "Zixing Huimeng",
       kicker: "微信 AIGC 小程序",
       kicker_en: "WeChat AIGC mini program",
       summary: "微信 AIGC 小程序，可用于免费生成插图，并提供绘声等数字人相关能力。",
-      summary_en: "A WeChat AIGC mini program for free illustration, with digital-human features such as 绘声.",
+      summary_en: "A WeChat AIGC mini program for free illustration, with digital-human features such as Huisheng.",
       href: "https://www.shxcj.com/archives/category/allinovation/phototalk",
       image: "/img/works/zixing.jpg",
+      tone: "light",
       domain: "微信小程序",
       domain_en: "WeChat mini program",
     },
@@ -148,9 +148,10 @@ works:
       kicker: "WebRTC 流式系统",
       kicker_en: "WebRTC streaming system",
       summary: "基于 WebRTC 的云渲染系统，相关架构笔记与《WebRTC技术揭秘》可在本站阅读。",
-      summary_en: "A cloud rendering system based on WebRTC. Related architecture notes and WebRTC技术揭秘 can be read on this site.",
+      summary_en: "A cloud rendering system based on WebRTC. Related architecture notes and Demystifying WebRTC can be read on this site.",
       href: "https://www.shxcj.com/archives/category/allinovation/innovation",
       image: "/img/works/qinglong.jpg",
+      tone: "light",
       domain: "WebRTC 架构",
       domain_en: "WebRTC architecture",
     },
@@ -165,5 +166,37 @@ works:
       image: "/img/works/sylatad.jpg",
       domain: "ramendeus.cn",
       domain_en: "ramendeus.cn",
+    },
+  ]
+
+# Three representative posts for the homepage. URLs match the built pretty permalinks.
+featured_posts:
+  [
+    {
+      url: "/2024/05/02/第二章-流式整体架构/",
+      kicker: "WebRTC 架构",
+      kicker_en: "WebRTC architecture",
+      title: "第二章 流式整体架构",
+      title_en: "Streaming architecture",
+      summary: "青龙云渲染的整体框架、部署示意和组件构成。",
+      summary_en: "The overall framework, deployment sketch, and components of the Qinglong streaming system.",
+    },
+    {
+      url: "/2025/01/13/重新起航-数据库管理一体化工具SylATAD/",
+      kicker: "数据库工具",
+      kicker_en: "Database tool",
+      title: "重新起航：数据库管理一体化工具 SylATAD",
+      title_en: "SylATAD database manager",
+      summary: "从 XDataverse 演进而来的关系型与向量数据库管理工具。",
+      summary_en: "An all-in-one manager for relational and vector databases, evolved from XDataverse.",
+    },
+    {
+      url: "/2024/05/01/第一章-WebRTC基础框架介绍/",
+      kicker: "系统基础",
+      kicker_en: "System basics",
+      title: "第一章 WebRTC 基础框架介绍",
+      title_en: "WebRTC framework basics",
+      summary: "WebRTC 的组成模块、接口关系，以及实时音视频系统的基础结构。",
+      summary_en: "WebRTC modules, API relationships, and the basic structure of a real-time media system.",
     },
   ]

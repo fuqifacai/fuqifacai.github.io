@@ -350,6 +350,17 @@ html[data-theme="light"] .work-media::after {
   box-shadow: inset 0 0 0 1px rgba(33, 122, 22, 0.12);
   background: linear-gradient(180deg, transparent 62%, rgba(20, 32, 20, 0.16));
 }
+html[data-theme="dark"] .work-media.is-light {
+  background: #071007;
+  box-shadow: inset 0 0 0 12px #071007;
+}
+html[data-theme="dark"] .work-media.is-light img {
+  filter: brightness(0.84) contrast(0.96) saturate(0.9);
+}
+html[data-theme="light"] .work-media.is-light {
+  background: #e7f0e0;
+  box-shadow: inset 0 0 0 10px #e7f0e0;
+}
 .work-card:hover .work-media img,
 .work-card:focus-visible .work-media img { transform: scale(1.06); }
 .work-body {
@@ -398,6 +409,42 @@ html[data-theme="light"] .work-media::after {
 .article-layout { grid-template-columns: minmax(0, 1fr) 240px; }
 .home-layout > *, .page-layout > *, .article-layout > *, .hero-grid > *, .work-grid > * { min-width: 0; }
 
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.featured-card:hover,
+.featured-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 24px var(--glow);
+}
+.featured-card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-family: var(--display);
+  line-height: 1.4;
+}
+.featured-card p { margin: 0; color: var(--muted); }
+.featured-more {
+  margin-top: auto;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 13px;
+}
+
 .post-card { padding: 22px; margin-bottom: 14px; }
 .post-card a { color: inherit; text-decoration: none; }
 .post-card h3 { margin: 0 0 8px; font-size: 24px; font-family: var(--display); }
@@ -411,19 +458,39 @@ html[data-theme="light"] .work-media::after {
 .page-hero, .article-hero {
   position: relative;
   padding: 72px 0 36px;
+}
+.page-hero {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    radial-gradient(640px 280px at 12% -20%, var(--glow), transparent 62%),
+    radial-gradient(520px 240px at 92% 0%, rgba(124, 255, 74, 0.12), transparent 58%),
+    linear-gradient(180deg, var(--bg-soft), var(--bg));
+  background-size: 28px 28px, 28px 28px, auto, auto, auto;
+}
+.article-hero {
   background: var(--bg-soft) center/cover no-repeat;
   background-image: var(--hero-image);
 }
-.page-hero-mask {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(20, 16, 12, 0.55), rgba(20, 16, 12, 0.78));
-}
 .page-hero .wrap, .article-hero .wrap { position: relative; }
 .page-hero h1, .page-hero p {
+  color: var(--ink);
+  text-shadow: none;
+}
+.page-hero p { color: var(--muted); }
+.article-hero h1, .article-hero p {
   color: #fff;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
+.article-hero.is-text h1,
+.article-hero.is-text p {
+  color: var(--ink);
+  text-shadow: none;
+}
+.article-hero.is-text .article-byline { color: var(--muted); }
 .article-hero.is-text { background: transparent; padding-bottom: 8px; }
 .article-subtitle { font-size: 20px; color: var(--muted); }
 
@@ -673,7 +740,7 @@ html[data-lang="en"] .zh.post-container { display: none !important; }
     grid-template-columns: minmax(0, 1fr);
   }
   .section-head { flex-direction: column; align-items: flex-start; }
-  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid, .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .toc-panel { position: static; max-height: none; }
 }
 
@@ -701,7 +768,7 @@ html[data-lang="en"] .zh.post-container { display: none !important; }
     align-items: stretch;
   }
   .site-nav.is-open { display: flex; }
-  .work-grid { grid-template-columns: 1fr; }
+  .work-grid, .featured-grid { grid-template-columns: 1fr; }
   .work-card h3 { font-size: 20px; }
   .hero { padding-top: 32px; }
   .archive-item a { grid-template-columns: 52px 1fr; }

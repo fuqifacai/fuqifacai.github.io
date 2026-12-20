@@ -3,6 +3,9 @@
 {% include head.html %}
 <body class="page-{{ page.layout | default: 'default' }}{% if page.layout == 'post' or page.layout == 'keynote' %} is-article{% endif %}">
     <a class="skip-link" href="#main"><span class="i18n-zh">跳到正文</span><span class="i18n-en">Skip to content</span></a>
+    {% if page.layout == 'post' %}
+    <div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+    {% endif %}
     {% include nav.html %}
     {% include search.html %}
     <main id="main">

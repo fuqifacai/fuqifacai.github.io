@@ -11,8 +11,6 @@ E-mail:Chris@51arena.com
 
 主打平台
 
-AIGC 站点: <a href="https://www.2img.ai">2img.ai</a>
-
 物间锋娅: <a href="https://www.2video.cn">2video.cn</a>
 
 逆熵绘梦: <a href="https://www.51garena.com">51garena.com</a>
@@ -47,7 +45,7 @@ WebRTC技术揭秘
 
 获取更多AIGC免费资料和工具
 包括AI Agent, RGA , AI视频,ComfyUI  等制作工艺
-[Paragoger衍生者训练营](https://www.2img.ai)
+Paragoger衍生者训练营
 <img src="/img/RA群永久二维码.png" width="300" height="400" alt="Paragoger衍生者训练营" />
 
 Unigine中国技术群:315210314

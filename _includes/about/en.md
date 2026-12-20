@@ -1,7 +1,7 @@
 # Basic Information
-Co-founder of Ramendeus Studio Co., Ltd.
-Master degree from Nankai University,China.
-Devoted to the software development industry for more than 20 years, focusing on 3D engines, cloud rendering, game development, digital twins, and AIGC.
+I mainly work on 3D engines, WebRTC, and game development. The notes on this site come from real-time rendering, streaming systems, and the engineering behind playable games.
+
+Related sites: [2img.ai](https://www.2img.ai), [物间锋娅 / 2video.cn](https://www.2video.cn), [逆熵绘梦](https://www.51garena.com), [F小游戏平台](https://www.51arena.com).
 
 # Project Endorsement
 - Design and development of products such as console game Call of Duty (COD, the world's No. 1 FPS game),

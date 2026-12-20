@@ -67,7 +67,7 @@ ga_domain: https://fuqifacai.github.io/
 
 # Sidebar settings
 sidebar: true
-sidebar-about-description: "天行健君子以自强不息"
+sidebar-about-description: "主攻三维引擎、WebRTC 与游戏研发"
 sidebar-avatar: /img/avatar.jpg
 
 # Featured Tags
@@ -75,7 +75,7 @@ featured-tags: true
 featured-condition-size: 1
 
 # Progressive Web Apps
-chrome-tab-theme-color: "#1c1915"
+chrome-tab-theme-color: "#071018"
 service-worker: true
 
 page-mathjax: false
@@ -89,32 +89,38 @@ friends:
     { title: "白泽修图", href: "https://baize.51arena.com/" },
   ]
 
-# Works grounded in about pages, friends, and published posts
+# Works grounded in live project sites, about pages, and published posts
 works:
   [
     {
       title: "2img.ai",
-      kicker: "AI 图文平台",
-      summary: "个人主打的 AI 图文平台，也是 Paragoger 衍生者训练营的资料入口。",
+      kicker: "AI 图文与课程",
+      summary: "关于页称其为 AI 图文平台。目前打开 2img.ai 会跳转到 shxcj.com，页面提供字形绘梦入口，以及 Stable Diffusion、ComfyUI、RAG、大模型等课程与文章。",
       href: "https://www.2img.ai",
     },
     {
-      title: "2video.cn",
-      kicker: "AI 视频平台",
-      summary: "关于页中列出的 AI 视频平台。",
+      title: "物间锋娅",
+      kicker: "2video.cn",
+      summary: "探索人类和 AI 如何面对宇宙星辰与内心的作品站点，分享视频、图片、三维星空、地球与梅西耶天体等内容。",
       href: "https://www.2video.cn",
+    },
+    {
+      title: "逆熵绘梦",
+      kicker: "中文 AI 助手",
+      summary: "中文 AI 助手网站，支持对话问答、图片与文档提问、知识库与实时搜索、对话生图、字形绘梦、网页翻译、看图识字与改图，以及 PDF 处理。",
+      href: "https://www.51garena.com",
+    },
+    {
+      title: "F小游戏平台",
+      kicker: "浏览器即玩",
+      summary: "提供 HTML5 小游戏，以及 FC 红白机与街机模拟器，手机、电脑和微信里点开即可游玩。",
+      href: "https://www.51arena.com",
     },
     {
       title: "字形绘梦",
       kicker: "微信 AIGC 小程序",
       summary: "免费插图与数字人相关能力，站点文章与关于页均有介绍。",
       href: "https://www.shxcj.com/archives/category/allinovation/phototalk",
-    },
-    {
-      title: "白泽修图",
-      kicker: "图片处理平台",
-      summary: "免费的企业级图片处理平台，提供去背景、去水印等能力。",
-      href: "https://baize.51arena.com/",
     },
     {
       title: "青龙云渲染",

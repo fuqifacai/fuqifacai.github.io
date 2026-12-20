@@ -5,15 +5,10 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - WebRTC
-    - Google
-    - Web Streaming
-    - Remote Meeting
-    - Server side rendering
-    - 云渲染
-    - 远程桌面
-    - Remote Desktop
-    - Audio & Video Framework
+    - AI Agent
+    - RAG
+    - LangGraph
+    - Corrective RAG
 ---
 
 ### 1\. **什么是 Corrective RAG (CRAG)？**

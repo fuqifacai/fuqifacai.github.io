@@ -1,0 +1,64 @@
+---
+layout: default
+---
+
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Ramendeus Studio · 个人门户</p>
+            <h1>{{ site.title }}</h1>
+            <p class="hero-lead">{{ site.description }}</p>
+            <p class="hero-about">南开大学 MBA，投身软件研发二十多年，主攻三维引擎、云渲染、游戏研发、数字孪生与 AIGC。</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">了解我</a>
+                <a class="btn btn-ghost" href="{{ '/archive/' | relative_url }}">浏览文章</a>
+            </div>
+        </div>
+        <aside class="hero-card">
+            {% if site.sidebar-avatar %}
+            <img class="hero-avatar" src="{{ site.sidebar-avatar }}" alt="{{ site.title }}" width="96" height="96">
+            {% endif %}
+            <p class="hero-motto">{{ site.sidebar-about-description }}</p>
+            <p class="hero-mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+            {% include sns-links.html %}
+        </aside>
+    </div>
+</section>
+
+{% if site.works %}
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>作品与项目</h2>
+            <p>以下条目均来自本站关于页、友链与已发布文章。</p>
+        </div>
+        <div class="work-grid">
+            {% for work in site.works %}
+            <a class="work-card" href="{% if work.href contains '://' %}{{ work.href }}{% else %}{{ work.href | relative_url }}{% endif %}" {% if work.href contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                <span class="work-kicker">{{ work.kicker }}</span>
+                <h3>{{ work.title }}</h3>
+                <p>{{ work.summary }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section section-posts">
+    <div class="wrap home-layout">
+        <div class="post-list">
+            <div class="section-head">
+                <h2>最新文章</h2>
+                <a href="{{ '/archive/' | relative_url }}">全部归档</a>
+            </div>
+            {{ content }}
+        </div>
+        <aside class="home-aside">
+            {% include short-about.html %}
+            {% include featured-tags.html %}
+            {% include friends.html %}
+            {% include ads.html %}
+        </aside>
+    </div>
+</section>

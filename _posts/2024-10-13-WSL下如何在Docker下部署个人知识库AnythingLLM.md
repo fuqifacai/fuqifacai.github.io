@@ -11,7 +11,7 @@ tags:
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)
 
 最近发现使用WSL非常方便。不仅可以不用实体机器安装Linux，同时也可以避免额外的浪费空间。因此打算部署一个局域网内的个人知识库体系，这样就可以建立一个强大的知识和大模型体系，真正用到AI的能力。
-[访问 个人技术博客: fuqifai.github.io](https://fuqifai.github.io)
+[访问 个人技术博客: fuqifacai.github.io](https://fuqifacai.github.io)
 
 本文大部分配图使用微信小程序【字形绘梦】免费生成。
 ![](/img/小程序码.png)
@@ -40,7 +40,7 @@ wsl --install -d Ubuntu-22.04
 如果出现错误：
 无法启动服务，原因可能是已被禁用或与其相关联的设备没有启动
 解决方法： 开启Windows Update , 打开【启用和关闭windows功能】，勾选以下几个服务。重启电脑
-![](/img/20241013-2.png)
+![](/img/20241013-2.PNG)
 
 
 同等作用的方法，如果有组件没有安装，可以在Console中以管理员身份执行脚本，开启

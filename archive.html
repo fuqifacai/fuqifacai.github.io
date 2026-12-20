@@ -1,87 +1,62 @@
 ---
-title: Archive
+title: 归档
 layout: default
 description: "「藏书阁」"
 header-img: "img/bg-little-universe.jpg"
+permalink: /archive/
 ---
 
-<!--
-Credits: this page shamelessly borrowed a lot from:
-https://github.com/kitian616/jekyll-TeXt-theme
--->
-<!-- Page Header -->
 {% include intro-header.html type='page' short=true %}
 
-<!-- Main Content -->
-<div class="container">
-	<div class="row">
-		<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-			<!-- Tags (as filter) -->
-			<div id='tag_cloud' class="tags tags-sup js-tags">
-				<a class="tag-button--all" data-encode="">
-					Show All
-					<sup>{{site.posts.size}}</sup>
-				</a>
+<section class="section">
+    <div class="wrap">
+        <div class="archive-toolbar">
+            <p>按标签筛选，或按年份浏览全部文章。</p>
+            <div class="tags archive-tags" data-archive-tags>
+                <button class="tag tag-button--all is-active" type="button" data-tag="">全部 <sup>{{ site.posts.size }}</sup></button>
+                {% capture tags %}
+                {% for tag in site.tags %}
+                <button type="button" data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
+                    data-tag="{{ tag[0] | strip | escape }}" class="tag tag-button" title="{{ tag[0] }}">
+                    {{ tag[0] }}
+                    <sup>{{ tag[1].size }}</sup>
+                </button>__SEPERATOR__
+                {% endfor %}
+                {% endcapture %}
+                {{ tags | split:'__SEPERATOR__' | sort }}
+            </div>
+        </div>
 
-				{% capture tags %}
-				{% for tag in site.tags %}
-				<a data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
-					data-encode="{{ tag[0] | strip | url_encode }}" class="tag-button" title="{{ tag[0] }}"
-					rel="{{ tag[1].size }}">
-					{{ tag[0] }}
-					<sup>{{tag[1].size}}</sup>
-				</a>__SEPERATOR__
-				{% endfor %}
-				{% endcapture %}
-				{{ tags | split:'__SEPERATOR__' | sort }}
-			</div>
+        <div class="archive-list" data-archive-list>
+            {% assign sorted_posts = site.posts %}
+            {% assign current_year = '' %}
+            {% for article in sorted_posts %}
+                {% assign year = article.date | date: '%Y' %}
+                {% if year != current_year %}
+                    {% unless forloop.first %}</section>{% endunless %}
+                    <section class="archive-year" data-year="{{ year }}">
+                        <h2>{{ year }}</h2>
+                    {% assign current_year = year %}
+                {% endif %}
 
-			<!-- Article List -->
-			<div class="mini-post-list js-result d-none">
-				{%- assign _sorted_list = site.posts -%}
-				{%- assign _sorted_list = _sorted_list | sort: 'date' -%}
-				{%- assign _sorted_list = _sorted_list | reverse -%}
+                {% assign raw_tags = '' %}
+                {% for tag in article.tags %}
+                    {% assign tag_name = tag | strip %}
+                    {% if forloop.last %}
+                        {% assign raw_tags = raw_tags | append: tag_name %}
+                    {% else %}
+                        {% assign raw_tags = raw_tags | append: tag_name | append: ',' %}
+                    {% endif %}
+                {% endfor %}
 
-
-				{%- for _article in _sorted_list -%}
-				{%- assign _tags = '' -%}
-				{%- for _tag in _article.tags -%}
-				{%- assign _tag_encode = _tag | strip | url_encode -%}
-				{%- if forloop.last -%}
-				{%- assign _tags = _tags | append: _tag_encode -%}
-				{%- else -%}
-				{%- assign _tags = _tags | append: _tag_encode | append: ',' -%}
-				{%- endif -%}
-				{%- endfor -%}
-
-				{% comment %} group by year {% endcomment %}
-				{%- assign _currentdate = _article.date | date: '%Y' -%}
-				{%- if _currentdate != _date -%}
-				{%- unless forloop.first -%}</section>{%- endunless -%}
-				<section>
-					<span class="fa listing-seperator">
-						<span class="tag-text">{{ _currentdate }}</span>
-					</span>
-					{%- assign _date = _currentdate -%}
-					{%- endif -%}
-
-					<div class="post-preview item" data-tags="{{ _tags }}">
-						<a href="{{ _article.url | prepend: site.baseurl }}">
-							<h2 class="post-title">
-								{{ _article.title }}
-							</h2>
-							{% if _article.subtitle %}
-							<h3 class="post-subtitle">
-								{{ _article.subtitle }}
-							</h3>
-							{% endif %}
-						</a>
-						<hr>
-					</div>
-					{%- if forloop.last -%}
-				</section>{%- endif -%}
-				{% endfor %}
-			</div>
-		</div>
-	</div>
-</div>
+                <article class="archive-item" data-tags="{{ raw_tags | escape }}">
+                    <a href="{{ article.url | relative_url }}">
+                        <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%m-%d" }}</time>
+                        <h3>{{ article.title }}</h3>
+                    </a>
+                </article>
+                {% if forloop.last %}</section>{% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

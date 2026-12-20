@@ -11,7 +11,7 @@ tags:
 ---
 
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)
-[访问 个人技术博客: fuqifai.github.io](https://fuqifai.github.io)
+[访问 个人技术博客: fuqifacai.github.io](https://fuqifacai.github.io)
 
 本文大部分配图使用微信小程序【字形绘梦】免费生成。
 ![](/img/小程序码.png)
@@ -23,7 +23,7 @@ AIGC技术讨论群
 
 来，直接展开。
 
-备注：本文中的截图/配图 使用微信小程序【字形绘梦】制作，谢谢该软件的免费支持. AI课程大学堂 [2img.ai](http://2img.ai/)
+备注：本文中的截图/配图 使用微信小程序【字形绘梦】制作，谢谢该软件的免费支持. AI课程大学堂 [2img.ai](https://2img.ai/)
 
 ![C#中如何用IP2Region获取IP地址对应的位置](https://www.shxcj.com/wp-content/uploads/2025/01/aab8aff8-f21e-43f2-a265-2b2d723638c5.jpg)
 

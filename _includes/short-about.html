@@ -1,14 +1,10 @@
-<section class="visible-md visible-lg">
-  <hr>
-  <h5><a href="{{'/about/' | prepend: site.baseurl }}">ABOUT ME</a></h5>
-  <div class="short-about">
+<section class="side-card">
+    <h2><a href="{{ '/about/' | relative_url }}">关于我</a></h2>
     {% if site.sidebar-avatar %}
-    <img src="{{site.sidebar-avatar}}" />
+    <img class="side-avatar" src="{{ site.sidebar-avatar }}" alt="{{ site.title }}" width="88" height="88" loading="lazy">
     {% endif %}
     {% if site.sidebar-about-description %}
-    <p>{{site.sidebar-about-description}}</p>
+    <p>{{ site.sidebar-about-description }}</p>
     {% endif %}
-    <!-- SNS Link -->
     {% include sns-links.html %}
-  </div>
 </section>

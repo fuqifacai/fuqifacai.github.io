@@ -1,7 +1,7 @@
-source 'https://rubygems.org'
-gem 'jekyll-paginate'
+source "https://rubygems.org"
 
-gem "jekyll", "~> 4.0"
-gem "rake"
-
-gem "webrick", "~> 1.7"
+# Local preview aligned with GitHub Pages' Jekyll 3.10
+gem "jekyll", "~> 3.10.0"
+gem "jekyll-paginate", "~> 1.1"
+gem "webrick", "~> 1.8"
+gem "kramdown-parser-gfm"

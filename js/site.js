@@ -50,6 +50,9 @@
     if (back) back.setAttribute("aria-label", t("回到顶部", "Back to top"));
     var select = $("[data-lang-select]");
     if (select) select.value = next;
+    $all("[data-lang-set]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-set") === next ? "true" : "false");
+    });
     var zh = $(".zh.post-container");
     var en = $(".en.post-container");
     if (zh && en) {
@@ -78,15 +81,23 @@
     });
   }
 
+  function setLang(next) {
+    applyLang(next, true);
+    var url = new URL(window.location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url.pathname + url.search);
+  }
+
   function initLangSwitch() {
+    $all("[data-lang-set]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setLang(btn.getAttribute("data-lang-set"));
+      });
+    });
     var toggle = $("[data-lang-toggle]");
     if (toggle) {
       toggle.addEventListener("click", function () {
-        var next = currentLang() === "en" ? "zh" : "en";
-        applyLang(next, true);
-        var url = new URL(window.location.href);
-        url.searchParams.set("lang", next);
-        history.replaceState(null, "", url.pathname + url.search);
+        setLang(currentLang() === "en" ? "zh" : "en");
       });
     }
     applyLang(currentLang(), false);
@@ -357,10 +368,7 @@
     var select = $("[data-lang-select]");
     if (!select) return;
     select.addEventListener("change", function () {
-      applyLang(select.value, true);
-      var url = new URL(window.location.href);
-      url.searchParams.set("lang", select.value);
-      history.replaceState(null, "", url.pathname + url.search);
+      setLang(select.value);
     });
   }
 

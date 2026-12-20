@@ -40,10 +40,23 @@ layout: default
         </div>
         <div class="work-grid">
             {% for work in site.works %}
-            <a class="work-card" href="{% if work.href contains '://' %}{{ work.href }}{% else %}{{ work.href | relative_url }}{% endif %}" {% if work.href contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                <span class="work-kicker"><span class="i18n-zh">{{ work.kicker }}</span><span class="i18n-en">{{ work.kicker_en | default: work.kicker }}</span></span>
-                <h3><span class="i18n-zh">{{ work.title }}</span><span class="i18n-en">{{ work.title_en | default: work.title }}</span></h3>
-                <p><span class="i18n-zh">{{ work.summary }}</span><span class="i18n-en">{{ work.summary_en | default: work.summary }}</span></p>
+            {% assign work_external = false %}
+            {% if work.href contains '://' %}{% assign work_external = true %}{% endif %}
+            <a class="work-card" href="{% if work_external %}{{ work.href }}{% else %}{{ work.href | relative_url }}{% endif %}" {% if work_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                {% if work.image %}
+                <span class="work-media">
+                    <img src="{{ work.image | relative_url }}" alt="{{ work.title | escape }}" width="1280" height="800" loading="lazy" decoding="async">
+                </span>
+                {% endif %}
+                <span class="work-body">
+                    <span class="work-kicker"><span class="i18n-zh">{{ work.kicker }}</span><span class="i18n-en">{{ work.kicker_en | default: work.kicker }}</span></span>
+                    <h3><span class="i18n-zh">{{ work.title }}</span><span class="i18n-en">{{ work.title_en | default: work.title }}</span></h3>
+                    <p><span class="i18n-zh">{{ work.summary }}</span><span class="i18n-en">{{ work.summary_en | default: work.summary }}</span></p>
+                    <span class="work-foot">
+                        <span class="work-domain"><span class="i18n-zh">{{ work.domain | default: work.kicker }}</span><span class="i18n-en">{{ work.domain_en | default: work.domain | default: work.kicker_en }}</span></span>
+                        <span class="work-arrow" aria-hidden="true">{% if work_external %}↗{% else %}→{% endif %}</span>
+                    </span>
+                </span>
             </a>
             {% endfor %}
         </div>

@@ -75,7 +75,7 @@ featured-tags: true
 featured-condition-size: 1
 
 # Progressive Web Apps
-chrome-tab-theme-color: "#071018"
+chrome-tab-theme-color: "#050805"
 service-worker: true
 
 page-mathjax: false
@@ -92,12 +92,6 @@ friends:
 # Works grounded in live project sites, about pages, and published posts
 works:
   [
-    {
-      title: "2img.ai",
-      kicker: "AIGC 站点",
-      summary: "AIGC 站点，覆盖字形绘梦的绘文、绘声、绘星、绘视，以及逆熵绘梦、物间锋娅。同时提供文生图、图生图、MidJourney、ComfyUI、ControlNet、LoRA、Stable Diffusion WebUI 扩展开发、AIAgent、RAG、LLM、向量数据库、AI 视频制作、量化等免费与 VIP 课程，并持续发布相关文章。",
-      href: "https://www.2img.ai",
-    },
     {
       title: "物间锋娅",
       kicker: "2video.cn",

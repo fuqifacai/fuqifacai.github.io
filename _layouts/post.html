@@ -28,6 +28,46 @@ layout: default
             </div>
             {% endif %}
 
+            {% assign related_shown = '|' | append: page.url | append: '|' %}
+            {% assign related_count = 0 %}
+            <section class="related-posts" aria-labelledby="related-posts-title">
+                <h2 id="related-posts-title"><span class="i18n-zh">相关文章</span><span class="i18n-en">Related posts</span></h2>
+                <div class="related-grid">
+                    {% for candidate in site.posts %}
+                        {% if related_count < 3 and candidate.url != page.url %}
+                            {% assign shared = false %}
+                            {% for tag in page.tags %}
+                                {% assign tag_name = tag | strip %}
+                                {% if candidate.tags contains tag_name %}{% assign shared = true %}{% endif %}
+                            {% endfor %}
+                            {% if shared %}
+                            <a class="related-card" href="{{ candidate.url | relative_url }}">
+                                <time datetime="{{ candidate.date | date: '%Y-%m-%d' }}">{{ candidate.date | date: '%Y-%m-%d' }}</time>
+                                <strong lang="zh-CN">{{ candidate.title }}</strong>
+                            </a>
+                            {% assign related_count = related_count | plus: 1 %}
+                            {% assign related_shown = related_shown | append: candidate.url | append: '|' %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if related_count < 3 %}
+                        {% for candidate in site.posts %}
+                            {% assign marker = '|' | append: candidate.url | append: '|' %}
+                            {% unless related_shown contains marker %}
+                                {% if related_count < 3 %}
+                                <a class="related-card" href="{{ candidate.url | relative_url }}">
+                                    <time datetime="{{ candidate.date | date: '%Y-%m-%d' }}">{{ candidate.date | date: '%Y-%m-%d' }}</time>
+                                    <strong lang="zh-CN">{{ candidate.title }}</strong>
+                                </a>
+                                {% assign related_count = related_count | plus: 1 %}
+                                {% assign related_shown = related_shown | append: candidate.url | append: '|' %}
+                                {% endif %}
+                            {% endunless %}
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </section>
+
             <nav class="post-pager" aria-label="文章翻页" data-aria-zh="文章翻页" data-aria-en="Post pagination">
                 {% if page.previous.url %}
                 <a class="pager-link prev" href="{{ page.previous.url | relative_url }}">

@@ -364,6 +364,73 @@
     apply(initial);
   }
 
+  function initReadProgress() {
+    var bar = $("[data-read-progress] span");
+    var article = $(".article-main");
+    if (!bar || !article) return;
+    function update() {
+      var rect = article.getBoundingClientRect();
+      var start = window.scrollY + rect.top;
+      var distance = Math.max(1, article.offsetHeight - window.innerHeight * 0.35);
+      var progressed = (window.scrollY - start + window.innerHeight * 0.2) / distance;
+      var ratio = Math.max(0, Math.min(1, progressed));
+      bar.style.width = (ratio * 100).toFixed(2) + "%";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function initLightbox() {
+    var images = $all(".article-main .prose img, .page-body img");
+    if (!images.length) return;
+    var overlay = document.createElement("div");
+    overlay.className = "lightbox";
+    overlay.hidden = true;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.innerHTML = '<button class="lightbox-close" type="button" aria-label="关闭大图">×</button><img alt="">';
+    document.body.appendChild(overlay);
+    var full = overlay.querySelector("img");
+    var closeBtn = overlay.querySelector(".lightbox-close");
+    var lastFocus = null;
+
+    function close() {
+      overlay.hidden = true;
+      document.body.classList.remove("lightbox-open");
+      full.removeAttribute("src");
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function open(img) {
+      lastFocus = img;
+      full.src = img.currentSrc || img.src;
+      full.alt = img.alt || "";
+      overlay.hidden = false;
+      document.body.classList.add("lightbox-open");
+      closeBtn.focus();
+    }
+
+    images.forEach(function (img) {
+      img.classList.add("zoomable");
+      img.setAttribute("tabindex", "0");
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(img);
+        }
+      });
+    });
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (event) {
+      if (event.target === overlay) close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !overlay.hidden) close();
+    });
+  }
+
   function initLang() {
     var select = $("[data-lang-select]");
     if (!select) return;
@@ -383,4 +450,6 @@
   initBackToTop();
   initArchive();
   initLang();
+  initReadProgress();
+  initLightbox();
 })();

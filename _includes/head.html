@@ -130,6 +130,59 @@
 
     <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
 
-    <script data-ad-client="ca-pub-6487568398225121" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    {% if page.url == '/' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": {{ site.SEOTitle_en | jsonify }},
+          "alternateName": {{ site.SEOTitle | jsonify }},
+          "url": {{ site.url | append: '/' | jsonify }},
+          "inLanguage": ["zh-CN", "en"],
+          "publisher": { "@id": {{ site.url | append: '/#person' | jsonify }} }
+        },
+        {
+          "@type": "Person",
+          "@id": {{ site.url | append: '/#person' | jsonify }},
+          "name": "Ramendeus",
+          "alternateName": {{ site.title | jsonify }},
+          "url": {{ site.url | append: '/' | jsonify }},
+          "image": {{ site.sidebar-avatar | absolute_url | jsonify }},
+          "jobTitle": "3D engine, WebRTC, and game developer",
+          "knowsAbout": ["3D engines", "WebRTC", "Game development", "Cloud rendering"],
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Ramendeus Studio",
+            "url": "https://ramendeus.cn/"
+          },
+          "sameAs": [
+            {{ site.github_username | prepend: 'https://github.com/' | jsonify }},
+            {{ site.zhihu_username | prepend: 'https://www.zhihu.com/people/' | jsonify }},
+            {{ 'https://ramendeus.cn/' | jsonify }}
+          ]
+        }
+      ]
+    }
+    </script>
+    {% elsif page.layout == 'post' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ meta_description | strip_html | strip_newlines | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": {{ page.author | default: site.author | jsonify }},
+        "url": {{ site.url | append: '/' | jsonify }}
+      },
+      "mainEntityOfPage": {{ canonical_url | jsonify }},
+      "image": {{ og_image | jsonify }},
+      "inLanguage": "zh-CN"
+    }
+    </script>
+    {% endif %}
 </head>

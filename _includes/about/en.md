@@ -1,11 +1,17 @@
 # Basic Information
 Co-founder of Ramendeus Studio Co., Ltd.
+
 Master's degree from Nankai University, China.
-More than 20 years in software development, focused on 3D engines, cloud rendering, game development, digital twins, and AIGC.
 
-I mainly work on 3D engines, WebRTC, and game development. The notes on this site come from real-time rendering, streaming systems, and the engineering behind playable games.
+Passionate about technology, specifically 3D engines, cloud rendering, game development, and AIGC.
 
-Related sites: [Ramendeus Studio](https://ramendeus.cn), [2video.cn](https://www.2video.cn), [AntiEntropy](https://www.51garena.com), [FGames](https://www.51arena.com).
+My project experience centers on 3D engines, WebRTC, and game development—covering real-time rendering, streaming, and game interactivity.
+
+Ultimately, I have found myself working on—and taking an interest in—the field of countering AI/SI.
+
+I look forward to the day when AI/SI replaces humanity.
+
+Related sites:[AntiEntropy](https://www.51garena.com),  [Ramendeus Studio](https://ramendeus.cn), [2video.cn](https://www.2video.cn), [FGames](https://www.51arena.com).
 
 # Project Experience
 - Helped design and develop console titles such as Call of Duty (COD, the world's No. 1 FPS game).

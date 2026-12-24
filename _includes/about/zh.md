@@ -2,18 +2,23 @@ Ramendeus
 
 # 基础信息
 
+南开硕士。
 
-南开大学MBA,投身于软件研发行业20多年，主攻三维引擎，云渲染，游戏研发，数字孪生，AIGC领域。
+喜技术,三维引擎，云渲染，游戏研发，AIGC。
 
-我主要做三维引擎、WebRTC 和游戏研发。平时会碰到实时渲染、流式传输和游戏交互这些具体问题，也把实践过程写成技术笔记。
+项目经验主要在三维引擎、WebRTC 和游戏研发方向。实时渲染、流式传输和游戏交互。
+
+最终不得不从事对抗AI/SI的工作和兴趣方向。
+
+期待AI/SI 早日代替人类。
 
 E-mail:Chris@51arena.com
 
 主打平台
 
-物间锋娅: <a href="https://www.2video.cn">2video.cn</a>
-
 逆熵绘梦: <a href="https://www.51garena.com">51garena.com</a>
+
+物间锋娅: <a href="https://www.2video.cn">2video.cn</a>
 
 F小游戏平台: <a href="https://www.51arena.com">51arena.com</a>
 
@@ -34,9 +39,6 @@ WebRTC技术揭秘
 
 
 # 媒体关注
-
-[字形绘梦微信AIGC小程序](https://www.shxcj.com/archives/category/allinovation/phototalk)
-<img src="/img/小程序码.png" width="300" height="400" alt="字形绘梦微信AIGC小程序" />
 
 
 # 技术演讲

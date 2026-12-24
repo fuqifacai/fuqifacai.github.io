@@ -67,8 +67,8 @@ ga_domain: https://fuqifacai.github.io/
 
 # Sidebar settings
 sidebar: true
-sidebar-about-description: "主攻三维引擎、WebRTC 与游戏研发"
-sidebar-about-description-en: "Focused on 3D engines, WebRTC, and game development"
+sidebar-about-description: "针对Super Intelligence的人类抵抗者之一"
+sidebar-about-description-en: "One of the human resistors against Super Intelligence"
 sidebar-avatar: /img/avatar.jpg
 
 # Featured Tags
@@ -84,27 +84,15 @@ page-mathjax: false
 # Friends / platforms already listed in the original site
 friends:
   [
+    { title: "逆熵绘梦", title_en: "AntiEntropy", href: "https://www.51garena.com/" },
     { title: "Ramendeus Studio", title_en: "Ramendeus Studio", href: "https://ramendeus.cn/" },
     { title: "物间锋娅", title_en: "2video.cn", href: "https://www.2video.cn/" },
-    { title: "逆熵绘梦", title_en: "AntiEntropy", href: "https://www.51garena.com/" },
     { title: "F小游戏平台", title_en: "FGames", href: "https://www.51arena.com/" },
   ]
 
 # Works grounded in live project sites, about pages, and published posts
 works:
   [
-    {
-      title: "物间锋娅",
-      title_en: "2video.cn",
-      kicker: "2video.cn",
-      kicker_en: "2video.cn",
-      summary: "探索人类和 AI 如何面对宇宙星辰与内心的作品站点，分享视频、图片、三维星空、地球与梅西耶天体等内容。",
-      summary_en: "A works site about how people and AI face the stars and the inner life, sharing videos, images, a 3D sky, Earth, and Messier objects.",
-      href: "https://www.2video.cn",
-      image: "/img/works/2video.jpg",
-      domain: "2video.cn",
-      domain_en: "2video.cn",
-    },
     {
       title: "逆熵绘梦",
       title_en: "AntiEntropy",
@@ -118,6 +106,18 @@ works:
       domain_en: "51garena.com",
     },
     {
+      title: "物间锋娅",
+      title_en: "2video.cn",
+      kicker: "2video.cn",
+      kicker_en: "2video.cn",
+      summary: "探索人类和 AI 如何面对宇宙星辰与内心的作品站点，分享视频、图片、三维星空、地球与梅西耶天体等内容。",
+      summary_en: "A works site about how people and AI face the stars and the inner life, sharing videos, images, a 3D sky, Earth, and Messier objects.",
+      href: "https://www.2video.cn",
+      image: "/img/works/2video.jpg",
+      domain: "2video.cn",
+      domain_en: "2video.cn",
+    },
+    {
       title: "F小游戏平台",
       title_en: "FGames",
       kicker: "浏览器即玩",
@@ -128,19 +128,6 @@ works:
       image: "/img/works/51arena.jpg",
       domain: "51arena.com",
       domain_en: "51arena.com",
-    },
-    {
-      title: "字形绘梦",
-      title_en: "Zixing Huimeng",
-      kicker: "微信 AIGC 小程序",
-      kicker_en: "WeChat AIGC mini program",
-      summary: "微信 AIGC 小程序，可用于免费生成插图，并提供绘声等数字人相关能力。",
-      summary_en: "A WeChat AIGC mini program for free illustration, with digital-human features such as Huisheng.",
-      href: "https://www.shxcj.com/archives/category/allinovation/phototalk",
-      image: "/img/works/zixing.jpg",
-      tone: "light",
-      domain: "微信小程序",
-      domain_en: "WeChat mini program",
     },
     {
       title: "青龙云渲染",

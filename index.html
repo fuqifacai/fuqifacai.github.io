@@ -6,22 +6,37 @@ description: "「莫愁千里路，自有到来风」"
 {% for post in site.posts limit: 5 %}
 <article class="post-card">
     <a href="{{ post.url | relative_url }}">
-        <h3 lang="zh-CN">{{ post.title }}</h3>
+        <h3>
+            <span class="i18n-zh" lang="zh-CN">{{ post.title }}</span>
+            <span class="i18n-en" lang="en">{{ post.title_en | default: post.title }}</span>
+        </h3>
         {% if post.subtitle %}
-        <p class="post-subtitle">{{ post.subtitle }}</p>
+        <p class="post-subtitle">
+            <span class="i18n-zh">{{ post.subtitle }}</span>
+            <span class="i18n-en">{{ post.subtitle_en | default: post.subtitle }}</span>
+        </p>
         {% endif %}
-        <p class="post-excerpt" lang="zh-CN">
-            {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate: 180 }}
-            {% else %}
-                {{ post.content | strip_html | truncate: 120 }}
-            {% endif %}
+        <p class="post-excerpt">
+            <span class="i18n-zh" lang="zh-CN">{{ post.content | strip_html | truncate: 120 }}</span>
+            <span class="i18n-en" lang="en">
+                {% if post.i18n_en %}
+                    {% capture post_en_markdown %}{% include {{ post.i18n_en }} %}{% endcapture %}
+                    {{ post_en_markdown | markdownify | strip_html | truncate: 180 }}
+                {% else %}
+                    {{ post.content | strip_html | truncate: 180 }}
+                {% endif %}
+            </span>
         </p>
     </a>
-    <p class="post-meta" lang="zh-CN">
+    <p class="post-meta">
         {{ post.date | date: "%Y-%m-%d" }}
         {% if post.tags.size > 0 %}
-        · {{ post.tags | join: " / " }}
+        ·
+        {% for tag in post.tags %}
+            {% assign tag_name = tag | strip %}
+            {% unless forloop.first %} / {% endunless %}
+            {% include i18n/tag-label.html tag=tag_name %}
+        {% endfor %}
         {% endif %}
     </p>
 </article>

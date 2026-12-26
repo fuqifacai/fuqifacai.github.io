@@ -7,6 +7,8 @@ catalog:      true
 tags:
     - Debian
     - XRDP
+i18n_en: i18n/posts/2024-10-15-debian-xrdp.md
+title_en: "Installing the XRDP Service on Debian"
 ---
 
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)

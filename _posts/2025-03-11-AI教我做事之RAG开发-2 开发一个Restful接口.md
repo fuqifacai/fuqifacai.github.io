@@ -9,6 +9,8 @@ tags:
     - RAG
     - Grok
     - AI教我做事
+i18n_en: i18n/posts/2025-03-11-rag-2-restful.md
+title_en: "AI Teaches Me RAG Development 2: Building a RESTful API"
 ---
 
 ## AI教我做事之RAG开发-2 开发一个Restful接口

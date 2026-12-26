@@ -1,0 +1,4 @@
+{% if include.file %}
+  {% capture post_en_markdown %}{% include {{ include.file }} %}{% endcapture %}
+  {{ post_en_markdown | markdownify }}
+{% endif %}

@@ -10,6 +10,8 @@ tags:
     - Grok
     - AI教我做事
     - HayStack
+i18n_en: i18n/posts/2025-03-13-rag-14-ragatouille.md
+title_en: "AI Teaches Me RAG Development 14: RAG Development with RAGatouille"
 ---
 ## AI教我做事之RAG开发-14 用RAGatouille进行RAG开发
 

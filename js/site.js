@@ -23,6 +23,11 @@
     return currentLang() === "en" ? en : zh;
   }
 
+  function activePostBody() {
+    var lang = currentLang();
+    return $("[data-post-body='" + lang + "']") || $(".article-main .prose") || $(".page-body");
+  }
+
   function applyLang(lang, persist) {
     var next = lang === "en" ? "en" : "zh";
     root.setAttribute("data-lang", next);
@@ -60,6 +65,7 @@
       en.classList.toggle("active", next === "en");
     }
     initReadingMeta();
+    initToc();
     $all(".copy-btn").forEach(function (btn) {
       if (btn.getAttribute("data-copied") === "1") btn.textContent = t("已复制", "Copied");
       else btn.textContent = t("复制", "Copy");
@@ -152,7 +158,10 @@
     }
     loadSearchData().then(function (posts) {
       var hits = posts.filter(function (post) {
-        return [post.title, post.subtitle, post.tags, post.content].some(function (field) {
+        return [
+          post.title, post.title_en, post.subtitle, post.subtitle_en,
+          post.tags, post.tags_en, post.content, post.content_en
+        ].some(function (field) {
           return normalize(field).indexOf(q) !== -1;
         });
       }).slice(0, 30);
@@ -161,9 +170,11 @@
         return;
       }
       box.innerHTML = hits.map(function (post) {
+        var title = currentLang() === "en" ? (post.title_en || post.title) : post.title;
+        var tags = currentLang() === "en" ? (post.tags_en || post.tags) : post.tags;
         return '<a class="search-hit" href="' + post.url + '"><strong>' +
-          escapeHtml(post.title) + "</strong><span>" +
-          escapeHtml(post.date || "") + (post.tags ? " · " + escapeHtml(post.tags) : "") +
+          escapeHtml(title) + "</strong><span>" +
+          escapeHtml(post.date || "") + (tags ? " · " + escapeHtml(tags) : "") +
           "</span></a>";
       }).join("");
     }).catch(function () {
@@ -231,7 +242,7 @@
 
   function initReadingMeta() {
     var meta = $("[data-reading-meta]");
-    var article = $(".article-main .prose");
+    var article = activePostBody();
     if (!meta || !article) return;
     var stats = readingStats(article.innerText);
     var countEl = $("[data-word-count]", meta);
@@ -273,39 +284,51 @@
     });
   }
 
+  var tocScrollBound = false;
+
   function initToc() {
     var panel = $("[data-toc]");
     var body = $("[data-toc-body]");
-    var article = $(".article-main .prose");
+    var article = activePostBody();
     var toggle = $("[data-toc-toggle]");
     if (!panel || !body || !article) return;
     var headings = $all("h2, h3, h4", article);
     if (!headings.length) {
       panel.hidden = true;
+      body.innerHTML = "";
       return;
     }
+    panel.hidden = false;
+    var lang = currentLang();
     body.innerHTML = headings.map(function (heading, index) {
-      if (!heading.id) heading.id = "section-" + (index + 1);
+      heading.id = lang + "-section-" + (index + 1);
       return '<a class="toc-' + heading.tagName.toLowerCase() + '" href="#' + heading.id + '">' +
         escapeHtml(heading.textContent) + "</a>";
     }).join("");
 
-    if (toggle) {
+    if (toggle && !toggle.getAttribute("data-toc-bound")) {
+      toggle.setAttribute("data-toc-bound", "1");
       toggle.addEventListener("click", function () {
         var collapsed = panel.classList.toggle("is-collapsed");
         toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
       });
     }
 
-    var links = $all("a", body);
     function updateActive() {
+      var liveArticle = activePostBody();
+      var liveHeadings = liveArticle ? $all("h2, h3, h4", liveArticle) : [];
+      var links = $all("a", body);
+      if (!links.length) return;
       var current = links[0];
-      headings.forEach(function (heading, index) {
-        if (heading.getBoundingClientRect().top <= 120) current = links[index];
+      liveHeadings.forEach(function (heading, index) {
+        if (heading.getBoundingClientRect().top <= 120) current = links[index] || current;
       });
       links.forEach(function (link) { link.classList.toggle("active", link === current); });
     }
-    document.addEventListener("scroll", updateActive, { passive: true });
+    if (!tocScrollBound) {
+      tocScrollBound = true;
+      document.addEventListener("scroll", updateActive, { passive: true });
+    }
     updateActive();
   }
 
@@ -330,7 +353,18 @@
     var items = $all(".archive-item", list);
     var years = $all(".archive-year", list);
 
+    function canonicalTag(tag) {
+      if (!tag) return "";
+      var match = buttons.filter(function (btn) {
+        var zh = btn.getAttribute("data-tag") || "";
+        var en = btn.getAttribute("data-tag-en") || "";
+        return zh === tag || en === tag || zh.toLowerCase() === tag.toLowerCase() || en.toLowerCase() === tag.toLowerCase();
+      })[0];
+      return match ? (match.getAttribute("data-tag") || "") : tag;
+    }
+
     function apply(tag) {
+      tag = canonicalTag(tag);
       buttons.forEach(function (btn) {
         btn.classList.toggle("is-active", (btn.getAttribute("data-tag") || "") === tag);
       });
@@ -338,7 +372,10 @@
         var itemTags = (item.getAttribute("data-tags") || "").split(",").map(function (value) {
           return value.trim();
         });
-        var show = !tag || itemTags.indexOf(tag) !== -1;
+        var itemTagsEn = (item.getAttribute("data-tags-en") || "").split(",").map(function (value) {
+          return value.trim();
+        });
+        var show = !tag || itemTags.indexOf(tag) !== -1 || itemTagsEn.indexOf(tag) !== -1;
         item.classList.toggle("is-hidden", !show);
       });
       years.forEach(function (year) {
@@ -389,7 +426,7 @@
     overlay.hidden = true;
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
-    overlay.innerHTML = '<button class="lightbox-close" type="button" aria-label="关闭大图">×</button><img alt="">';
+    overlay.innerHTML = '<button class="lightbox-close" type="button" aria-label="' + t("关闭大图", "Close image") + '" data-aria-zh="关闭大图" data-aria-en="Close image">×</button><img alt="">';
     document.body.appendChild(overlay);
     var full = overlay.querySelector("img");
     var closeBtn = overlay.querySelector(".lightbox-close");

@@ -16,14 +16,24 @@ layout: default
                 <span data-read-time></span>
             </div>
 
-            <div class="prose post-container{% if page.multilingual %} zh{% endif %}" lang="zh-CN">
+            <div class="prose zh post-container active" lang="zh-CN" data-post-body="zh">
                 {{ content }}
+            </div>
+
+            <div class="prose en post-container" lang="en" data-post-body="en">
+                {% if page.i18n_en %}
+                    {% include i18n/post-en-body.html file=page.i18n_en %}
+                {% else %}
+                    {{ content }}
+                {% endif %}
             </div>
 
             {% if page.tags %}
             <div class="article-tags">
                 {% for tag in page.tags %}
-                <a class="tag" href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>
+                {% assign tag_name = tag | strip %}
+                {% assign tag_en = site.data.tag_labels[tag_name] | default: tag_name %}
+                <a class="tag" href="{{ '/archive/' | relative_url }}?tag={{ tag_name | url_encode }}" data-tag="{{ tag_name | escape }}" data-tag-en="{{ tag_en | escape }}">{% include i18n/tag-label.html tag=tag_name %}</a>
                 {% endfor %}
             </div>
             {% endif %}
@@ -43,7 +53,10 @@ layout: default
                             {% if shared %}
                             <a class="related-card" href="{{ candidate.url | relative_url }}">
                                 <time datetime="{{ candidate.date | date: '%Y-%m-%d' }}">{{ candidate.date | date: '%Y-%m-%d' }}</time>
-                                <strong lang="zh-CN">{{ candidate.title }}</strong>
+                                <strong>
+                                    <span class="i18n-zh">{{ candidate.title }}</span>
+                                    <span class="i18n-en">{{ candidate.title_en | default: candidate.title }}</span>
+                                </strong>
                             </a>
                             {% assign related_count = related_count | plus: 1 %}
                             {% assign related_shown = related_shown | append: candidate.url | append: '|' %}
@@ -57,7 +70,10 @@ layout: default
                                 {% if related_count < 3 %}
                                 <a class="related-card" href="{{ candidate.url | relative_url }}">
                                     <time datetime="{{ candidate.date | date: '%Y-%m-%d' }}">{{ candidate.date | date: '%Y-%m-%d' }}</time>
-                                    <strong lang="zh-CN">{{ candidate.title }}</strong>
+                                    <strong>
+                                        <span class="i18n-zh">{{ candidate.title }}</span>
+                                        <span class="i18n-en">{{ candidate.title_en | default: candidate.title }}</span>
+                                    </strong>
                                 </a>
                                 {% assign related_count = related_count | plus: 1 %}
                                 {% assign related_shown = related_shown | append: candidate.url | append: '|' %}
@@ -72,13 +88,19 @@ layout: default
                 {% if page.previous.url %}
                 <a class="pager-link prev" href="{{ page.previous.url | relative_url }}">
                     <span><span class="i18n-zh">上一篇</span><span class="i18n-en">Previous</span></span>
-                    <strong lang="zh-CN">{{ page.previous.title }}</strong>
+                    <strong>
+                        <span class="i18n-zh">{{ page.previous.title }}</span>
+                        <span class="i18n-en">{{ page.previous.title_en | default: page.previous.title }}</span>
+                    </strong>
                 </a>
                 {% endif %}
                 {% if page.next.url %}
                 <a class="pager-link next" href="{{ page.next.url | relative_url }}">
                     <span><span class="i18n-zh">下一篇</span><span class="i18n-en">Next</span></span>
-                    <strong lang="zh-CN">{{ page.next.title }}</strong>
+                    <strong>
+                        <span class="i18n-zh">{{ page.next.title }}</span>
+                        <span class="i18n-en">{{ page.next.title_en | default: page.next.title }}</span>
+                    </strong>
                 </a>
                 {% endif %}
             </nav>
@@ -90,7 +112,7 @@ layout: default
         {% unless page.no-catalog %}
         <aside class="toc-panel" data-toc>
             <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="true"><span class="i18n-zh">目录</span><span class="i18n-en">Contents</span></button>
-            <nav class="toc-body" data-toc-body aria-label="文章目录" data-aria-zh="文章目录" data-aria-en="Post contents" lang="zh-CN"></nav>
+            <nav class="toc-body" data-toc-body aria-label="文章目录" data-aria-zh="文章目录" data-aria-en="Post contents"></nav>
         </aside>
         {% endunless %}
     </div>

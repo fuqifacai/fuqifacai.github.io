@@ -1,29 +1,55 @@
 # Basic Information
-Co-founder of Ramendeus Studio Co., Ltd.
 
-Master's degree from Nankai University, China.
+Master's degree from Nankai University.
 
-Passionate about technology, specifically 3D engines, cloud rendering, game development, and AIGC.
+Passionate about technology, 3D engines, cloud rendering, game development, and AIGC.
 
-My project experience centers on 3D engines, WebRTC, and game development—covering real-time rendering, streaming, and game interactivity.
+Project experience is mainly in 3D engines, WebRTC, and game development: real-time rendering, streaming, and game interaction.
 
-Ultimately, I have found myself working on—and taking an interest in—the field of countering AI/SI.
+Ultimately I have had to work on, and take an interest in, resisting AI/SI.
 
 I look forward to the day when AI/SI replaces humanity.
 
-Related sites:[AntiEntropy](https://www.51garena.com),  [Ramendeus Studio](https://ramendeus.cn), [2video.cn](https://www.2video.cn), [FGames](https://www.51arena.com).
+E-mail: Chris@51arena.com
 
-# Project Experience
-- Helped design and develop console titles such as Call of Duty (COD, the world's No. 1 FPS game).
-- Worked on the Unigine engine, one of the world's top three engines, and on a WebRTC cloud rendering system. Holds patents for multiple products.
-- Contributed to the mobile game Thunder Assault, which earned hundreds of millions in revenue, and to the publishing of Tencent's Tiantian Cool Run mobile game.
-- Brings a distinct view and persistence to software development. In open source, contributed to cloud rendering and remote software, XDataverse, XInsight, and other projects.
+Flagship platforms
 
-# Publications & Technical Projects
+AntiEntropy: <a href="https://www.51garena.com">51garena.com</a>
 
-[PhotoTalk](https://www.shxcj.com/archives/category/allinovation/phototalk)
+2video.cn: <a href="https://www.2video.cn">2video.cn</a>
 
-WebRTC Unveiled
-<img src="/img/webrtc-book.jpg" width="300" height="400" alt="WebRTC Unveiled" />
+FGames: <a href="https://www.51arena.com">51arena.com</a>
 
-[Streaming framework based on WebRTC](https://www.shxcj.com/archives/category/allinovation/innovation)
+
+# Project credentials
+- Console game Call of Duty (COD, the world's No. 1 FPS game)
+
+- Design and development of the Unigine engine (one of the world's top three engines), a cloud rendering system (WebRTC), and related products, with patents on multiple products.
+
+- Worked on the mobile game Thunder Assault (hundreds of millions in revenue) and on publishing Tencent's Tiantian Cool Run mobile game
+
+- Brings a distinct view and persistence to software development. In open source, contributed to cloud rendering / remote software, XDataverse, XInsight, and other projects
+
+
+# Published books
+Demystifying WebRTC
+<img src="/img/webrtc-book.jpg" width="300" height="400" alt="Demystifying WebRTC" />
+
+
+# Media coverage
+
+
+# Technical talks
+[Qinglong Cloud Rendering system based on WebRTC](https://www.shxcj.com/archives/category/allinovation/innovation)
+
+
+Get more free AIGC materials and tools
+including AI Agent, RAG, AI video, ComfyUI, and related production workflows
+Paragoger training camp
+<img src="/img/RA群永久二维码.png" width="300" height="400" alt="Paragoger training camp" />
+
+Unigine China technical group: 315210314
+
+Paragoger AIGC training camp: 849750845
+
+WebRTC technical group: 539327375

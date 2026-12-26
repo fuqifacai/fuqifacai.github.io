@@ -17,7 +17,7 @@
       {% assign title_zh = '归档 · ' | append: site.SEOTitle %}
       {% assign title_en = 'Archive · ' | append: seo_title_en %}
       {% assign desc_zh = page.description %}
-      {% assign desc_en = 'Archive' %}
+      {% assign desc_en = 'The archive of posts.' %}
     {% elsif page.url == '/404.html' %}
       {% assign title_zh = '404 · ' | append: site.SEOTitle %}
       {% assign title_en = '404 · ' | append: seo_title_en %}
@@ -30,9 +30,14 @@
       {% assign desc_en = 'Pages you have already opened can still be read offline.' %}
     {% elsif page.layout == 'post' %}
       {% assign title_zh = page.title | append: ' · ' | append: site.SEOTitle %}
-      {% assign title_en = title_zh %}
+      {% assign title_en = page.title_en | default: page.title | append: ' · ' | append: seo_title_en %}
       {% assign desc_zh = meta_description %}
-      {% assign desc_en = meta_description %}
+      {% if page.i18n_en %}
+        {% capture post_en_markdown %}{% include {{ page.i18n_en }} %}{% endcapture %}
+        {% assign desc_en = post_en_markdown | markdownify | strip_html | strip_newlines | truncate: 160 %}
+      {% else %}
+        {% assign desc_en = meta_description %}
+      {% endif %}
     {% else %}
       {% assign title_zh = site.SEOTitle %}
       {% assign title_en = seo_title_en %}
@@ -172,6 +177,7 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": {{ page.title | jsonify }},
+      "alternateName": {{ page.title_en | default: page.title | jsonify }},
       "description": {{ meta_description | strip_html | strip_newlines | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       "author": {
@@ -181,7 +187,7 @@
       },
       "mainEntityOfPage": {{ canonical_url | jsonify }},
       "image": {{ og_image | jsonify }},
-      "inLanguage": "zh-CN"
+      "inLanguage": ["zh-CN", "en"]
     }
     </script>
     {% endif %}

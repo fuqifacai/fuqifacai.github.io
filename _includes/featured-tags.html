@@ -4,10 +4,14 @@
     <div class="tags">
         {% capture tags %}
         {% for tag in site.tags %}{% if tag[1].size > site.featured-condition-size %}
+            {% assign tag_name = tag[0] | strip %}
+            {% assign tag_en = site.data.tag_labels[tag_name] | default: tag_name %}
             <a data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
                class="tag"
-               href="{{ '/archive/' | relative_url }}?tag={{ tag[0] | url_encode }}"
-               title="{{ tag[0] }}">{{ tag[0] }}</a>__SEPARATOR__
+               href="{{ '/archive/' | relative_url }}?tag={{ tag_name | url_encode }}"
+               data-tag="{{ tag_name | escape }}"
+               data-tag-en="{{ tag_en | escape }}"
+               title="{{ tag_name }}">{% include i18n/tag-label.html tag=tag_name %}</a>__SEPARATOR__
         {% endif %}{% endfor %}
         {% endcapture %}
         {{ tags | split:'__SEPARATOR__' | sort }}

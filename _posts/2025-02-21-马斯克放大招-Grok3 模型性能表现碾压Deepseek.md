@@ -10,6 +10,8 @@ tags:
     - Grok3
     - 马斯克
     - Deepseek
+i18n_en: i18n/posts/2025-02-21-grok3-vs-deepseek.md
+title_en: "Musk's Big Move: Grok 3 Performance Outclasses DeepSeek"
 ---
 
 马斯克放大招-Grok3 模型性能表现碾压Deepseek

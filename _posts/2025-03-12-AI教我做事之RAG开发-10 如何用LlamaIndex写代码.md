@@ -10,6 +10,8 @@ tags:
     - Grok
     - AI教我做事
     - LlamaIndex
+i18n_en: i18n/posts/2025-03-12-rag-10-llamaindex.md
+title_en: "AI Teaches Me RAG Development 10: How to Write Code with LlamaIndex"
 ---
 
 ## AI教我做事之RAG开发-10 如何用LlamaIndex写代码本文主要的功能：

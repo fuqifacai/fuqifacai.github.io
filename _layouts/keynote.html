@@ -9,17 +9,23 @@ layout: default
         <div class="prose post-container">
             {{ content }}
         </div>
-        <nav class="post-pager" aria-label="文章翻页">
+        <nav class="post-pager" aria-label="文章翻页" data-aria-zh="文章翻页" data-aria-en="Post pagination">
             {% if page.previous.url %}
             <a class="pager-link prev" href="{{ page.previous.url | relative_url }}">
-                <span>上一篇</span>
-                <strong>{{ page.previous.title }}</strong>
+                <span><span class="i18n-zh">上一篇</span><span class="i18n-en">Previous</span></span>
+                <strong>
+                    <span class="i18n-zh">{{ page.previous.title }}</span>
+                    <span class="i18n-en">{{ page.previous.title_en | default: page.previous.title }}</span>
+                </strong>
             </a>
             {% endif %}
             {% if page.next.url %}
             <a class="pager-link next" href="{{ page.next.url | relative_url }}">
-                <span>下一篇</span>
-                <strong>{{ page.next.title }}</strong>
+                <span><span class="i18n-zh">下一篇</span><span class="i18n-en">Next</span></span>
+                <strong>
+                    <span class="i18n-zh">{{ page.next.title }}</span>
+                    <span class="i18n-en">{{ page.next.title_en | default: page.next.title }}</span>
+                </strong>
             </a>
             {% endif %}
         </nav>

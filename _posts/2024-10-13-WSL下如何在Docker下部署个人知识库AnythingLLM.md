@@ -7,6 +7,8 @@ catalog:      true
 tags:
     - AIGC
     - RAG
+i18n_en: i18n/posts/2024-10-13-wsl-docker-anythingllm.md
+title_en: "How to Deploy a Personal Knowledge Base with AnythingLLM in Docker on WSL"
 ---
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)
 

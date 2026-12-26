@@ -8,6 +8,8 @@ tags:
     - SD
     - VAE
     - AIGC
+i18n_en: i18n/posts/2025-01-10-stablediffusion-vae.md
+title_en: "What Is the VAE in Stable Diffusion, and What Is It For?"
 ---
 
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)

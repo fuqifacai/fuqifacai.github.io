@@ -15,9 +15,11 @@ permalink: /archive/
                 <button class="tag tag-button--all is-active" type="button" data-tag=""><span class="i18n-zh">全部</span><span class="i18n-en">All</span> <sup>{{ site.posts.size }}</sup></button>
                 {% capture tags %}
                 {% for tag in site.tags %}
+                {% assign tag_name = tag[0] | strip %}
+                {% assign tag_en = site.data.tag_labels[tag_name] | default: tag_name %}
                 <button type="button" data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
-                    data-tag="{{ tag[0] | strip | escape }}" class="tag tag-button" title="{{ tag[0] }}">
-                    {{ tag[0] }}
+                    data-tag="{{ tag_name | escape }}" data-tag-en="{{ tag_en | escape }}" class="tag tag-button" title="{{ tag_name }}">
+                    {% include i18n/tag-label.html tag=tag_name %}
                     <sup>{{ tag[1].size }}</sup>
                 </button>__SEPERATOR__
                 {% endfor %}
@@ -39,19 +41,26 @@ permalink: /archive/
                 {% endif %}
 
                 {% assign raw_tags = '' %}
+                {% assign raw_tags_en = '' %}
                 {% for tag in article.tags %}
                     {% assign tag_name = tag | strip %}
+                    {% assign tag_en = site.data.tag_labels[tag_name] | default: tag_name %}
                     {% if forloop.last %}
                         {% assign raw_tags = raw_tags | append: tag_name %}
+                        {% assign raw_tags_en = raw_tags_en | append: tag_en %}
                     {% else %}
                         {% assign raw_tags = raw_tags | append: tag_name | append: ',' %}
+                        {% assign raw_tags_en = raw_tags_en | append: tag_en | append: ',' %}
                     {% endif %}
                 {% endfor %}
 
-                <article class="archive-item" data-tags="{{ raw_tags | escape }}">
+                <article class="archive-item" data-tags="{{ raw_tags | escape }}" data-tags-en="{{ raw_tags_en | escape }}">
                     <a href="{{ article.url | relative_url }}">
                         <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%m-%d" }}</time>
-                        <h3 lang="zh-CN">{{ article.title }}</h3>
+                        <h3>
+                            <span class="i18n-zh" lang="zh-CN">{{ article.title }}</span>
+                            <span class="i18n-en" lang="en">{{ article.title_en | default: article.title }}</span>
+                        </h3>
                     </a>
                 </article>
                 {% if forloop.last %}</section>{% endif %}

@@ -8,6 +8,8 @@ tags:
     - Ollama
     - LLM
     - Deepseek
+i18n_en: i18n/posts/2025-02-11-hot-mom-8-deepseek-compare.md
+title_en: "Hot Mom's Ambition 8 — Comparing DeepSeek-r1 and DeepSeek-v3 in Use"
 ---
 
 ## 辣妈之野望 8 — DeepSeek-r1和Deepseek-v3使用对比

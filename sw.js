@@ -1,4 +1,4 @@
-const CACHE = 'ramendeus-portal-v3';
+const CACHE = 'ramendeus-portal-v4';
 const PRECACHE = [
   './',
   './offline.html',

@@ -9,6 +9,8 @@ tags:
     - RAG
     - LangGraph
     - Corrective RAG
+i18n_en: i18n/posts/2025-04-21-langgraph-corrective-rag.md
+title_en: "LangGraph RAG Pattern: Corrective RAG"
 ---
 
 ### 1\. **什么是 Corrective RAG (CRAG)？**

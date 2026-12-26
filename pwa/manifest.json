@@ -1,7 +1,7 @@
 {
-  "name": "拉达曼迪斯 | Ramendeus Studio",
-  "short_name": "拉达曼迪斯",
-  "description": "明月清风谁与共 高山流水少知音",
+  "name": "Ramendeus | Ramendeus Studio",
+  "short_name": "Ramendeus",
+  "description": "Personal portal of Ramendeus: 3D engines, WebRTC streaming, game development, and AIGC notes.",
   "icons": [
     {
       "src": "icons/128.png",
@@ -18,5 +18,5 @@
   "theme_color": "#050805",
   "start_url": "/",
   "display": "standalone",
-  "lang": "zh-CN"
+  "lang": "en"
 }

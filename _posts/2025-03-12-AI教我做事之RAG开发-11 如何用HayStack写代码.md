@@ -10,6 +10,8 @@ tags:
     - Grok
     - AI教我做事
     - HayStack
+i18n_en: i18n/posts/2025-03-12-rag-11-haystack.md
+title_en: "AI Teaches Me RAG Development 11: How to Write Code with HayStack"
 ---
 
 ## AI教我做事之RAG开发-11 如何用HayStack写代码

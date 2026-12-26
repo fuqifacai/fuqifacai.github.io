@@ -12,6 +12,8 @@ tags:
     - LangChain
     - LlamaIndex
     - EmbedChain
+i18n_en: i18n/posts/2025-03-13-rag-16-framework-compare.md
+title_en: "AI Teaches Me RAG Development 16: Detailed Capability Comparison of LangChain, LlamaIndex, EmbedChain, and Other Frameworks"
 ---
 ## AI教我做事之RAG开发-16 LangChain,LlamaIndex,EmbedChain等框架详细能力对比
 

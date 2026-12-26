@@ -8,6 +8,8 @@ tags:
     - C#
     - IP2Region
     - DB
+i18n_en: i18n/posts/2025-01-22-csharp-ip2region.md
+title_en: "How to Use IP2Region in C# to Look Up the Location of an IP Address"
 ---
 
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)

@@ -18,11 +18,21 @@
     <div class="wrap">
         <div class="tags">
             {% for tag in page.tags %}
-            <a class="tag" href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>
+            {% assign tag_name = tag | strip %}
+            {% assign tag_en = site.data.tag_labels[tag_name] | default: tag_name %}
+            <a class="tag" href="{{ '/archive/' | relative_url }}?tag={{ tag_name | url_encode }}" data-tag="{{ tag_name | escape }}" data-tag-en="{{ tag_en | escape }}">{% include i18n/tag-label.html tag=tag_name %}</a>
             {% endfor %}
         </div>
-        <h1 lang="zh-CN">{{ page.title }}</h1>
-        {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle }}</p>{% endif %}
+        <h1>
+            <span class="i18n-zh" lang="zh-CN">{{ page.title }}</span>
+            <span class="i18n-en" lang="en">{{ page.title_en | default: page.title }}</span>
+        </h1>
+        {% if page.subtitle %}
+        <p class="article-subtitle">
+            <span class="i18n-zh" lang="zh-CN">{{ page.subtitle }}</span>
+            <span class="i18n-en" lang="en">{{ page.subtitle_en | default: page.subtitle }}</span>
+        </p>
+        {% endif %}
         <p class="article-byline">
             {% if page.author %}{{ page.author }}{% else %}<span class="i18n-zh">拉达曼迪斯</span><span class="i18n-en">Ramendeus</span>{% endif %}
             · {{ page.date | date: "%Y-%m-%d" }}

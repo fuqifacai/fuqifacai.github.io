@@ -44,7 +44,7 @@ layout: default
             {% if work.href contains '://' %}{% assign work_external = true %}{% endif %}
             <a class="work-card" href="{% if work_external %}{{ work.href }}{% else %}{{ work.href | relative_url }}{% endif %}" {% if work_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
                 {% if work.image %}
-                <span class="work-media{% if work.tone == 'light' %} is-light{% endif %}">
+                <span class="work-media">
                     <img src="{{ work.image | relative_url }}" alt="{{ work.title | escape }}" width="1280" height="800" loading="lazy" decoding="async">
                 </span>
                 {% endif %}

@@ -139,7 +139,6 @@ works:
       summary_en: "A cloud rendering system based on WebRTC. Related architecture notes and Demystifying WebRTC can be read on this site.",
       href: "https://www.shxcj.com/archives/category/allinovation/innovation",
       image: "/img/works/qinglong.jpg",
-      tone: "light",
       domain: "WebRTC 架构",
       domain_en: "WebRTC architecture",
     },

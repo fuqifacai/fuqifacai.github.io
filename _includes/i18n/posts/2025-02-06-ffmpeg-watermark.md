@@ -6,12 +6,6 @@ My personal approach is to put FFMPEG’s executable files in a directory and ad
 
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 ## 1 The simplest watermark
 
 `

@@ -27,10 +27,6 @@ More information [2img.ai](https://2img.ai/)
 
 Related illustrations were generated for free with the WeChat mini program PhotoTalk. Scan the code directly to enter and use it for free
 
-![Musk's Big Move: Grok 3 Performance Outclasses DeepSeek](https://www.shxcj.com/wp-content/uploads/2025/02/2025021815162543-706x1024.png)
-
-![Musk's Big Move: Grok 3 Performance Outclasses DeepSeek](https://www.shxcj.com/wp-content/uploads/2025/02/2025021815162543-706x1024.png)
-
 Model details
 ======
 

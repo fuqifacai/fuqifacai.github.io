@@ -9,12 +9,6 @@ Complete framework open-source repository address: [https://github.com/open-webu
 More technical information downloads: [2img.ai](https://link.juejin.cn/?target=https%3A%2F%2F2img.ai)
 
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 The main purpose of Open-WebUI is to design an open-source LLM interface and social platform for collectively driven LLM evaluation and auditing
 
 ![Hot Mom's Ambition 7 -- Open WebUI Chinese White Paper](https://www.shxcj.com/wp-content/uploads/2025/02/01704b13-6749-4808-9df7-cd23dca7c28b.png)

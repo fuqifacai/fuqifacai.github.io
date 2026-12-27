@@ -3,13 +3,6 @@
 Since PhotoTalk 2.2 officially launched, it has attracted a group of interesting enthusiasts. When we see new users keep coming to use our product, we feel immensely proud. Recently we added a batch of interesting scenes to help more users experience better results in their work.
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
-
 Showcase of work
 Scene 1:
 When we face the daily clutter of work and the various trifles of life, there is only so much we can do, but meeting it all with a smile is something each of us can manage. I hope you can laugh heartily every day. Life should be this pleasant if it is to be worthy of your prime.

@@ -22,8 +22,6 @@ title_en: "AI Teaches Me RAG Development 2: Building a RESTful API"
 
 因此，我们需要内置一个web服务器，python下迅速搞定
 
-![AI教我做事之RAG开发-2 开发一个Restful接口](https://www.shxcj.com/wp-content/uploads/2025/03/14bb1b8d-26fc-40f9-9058-0655408ad26c.png)
-
 ## 1 全部代码如下
 
 ```

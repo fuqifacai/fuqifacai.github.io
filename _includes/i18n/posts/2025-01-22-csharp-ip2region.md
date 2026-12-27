@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 I recently needed to look up the corresponding city location from an IP address. I searched some web materials, and the results were poor, especially on CSDN. Not only was the article quality low and a lot of time wasted, the code was unusable. There were also all kinds of restrictions. So after updating the usage method in this article, I will not publish it on CSDN either.
 
 Let’s get straight to it.

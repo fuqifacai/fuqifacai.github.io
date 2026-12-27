@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 Recently I started posting some AIGC-related learning blogs. Along the way I used a free WeChat mini program for illustrated-text generation, PhotoTalk, and it is pretty good. The key point is that it is free. Recently they seem to have added a voice or video capability called HuiSheng. After a simple trial I thought it was okay, so I am sharing it with everyone.
 
 Search for PhotoTalk in WeChat to try it directly.

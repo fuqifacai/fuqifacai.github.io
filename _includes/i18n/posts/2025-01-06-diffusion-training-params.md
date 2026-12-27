@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 1. Introduction
 This article will introduce, as accessibly as possible, the principles and effects of advanced training parameters in diffusion model training. This is a notes-style article, intended to learn together with readers and help them gain a basic understanding of these awkwardly named parameters. This article will not involve any complex mathematical derivations. Readers interested in the mathematical principles can look up the relevant materials themselves.
 2. Prerequisites

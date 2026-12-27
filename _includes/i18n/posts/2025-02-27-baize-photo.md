@@ -45,4 +45,3 @@ In the future, Baize Photo Editing will keep adding more of the following editin
 3.  One-click digital-human generation
 
 Stay tuned. For more technical news, join the group
-![RA tech group](/img/RA群永久二维码.png)

@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 ## Overview
 
 PhotoTalk is an AIGC WeChat mini program product we have been building as a startup recently. It focuses on using AI capabilities to empower self-media bloggers, traffic stars, individual users, and others, with illustrated AIGC content and digital-human capabilities in various forms, so that everyone can enjoy the efficiency gains and capability boosts of the AI era.

@@ -1,13 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
-
 1 What is RDP
 What is the Remote Desktop Protocol (RDP)?
 The Remote Desktop Protocol (RDP) is a protocol or technical standard used to operate a desktop computer remotely. Remote desktop software can use several different protocols, such as RDP, Independent Computing Architecture (ICA), and Virtual Network Computing (VNC), but RDP is the most commonly used. RDP was originally released by Microsoft and can be used on most Windows operating systems, and Mac operating systems also provide corresponding support.

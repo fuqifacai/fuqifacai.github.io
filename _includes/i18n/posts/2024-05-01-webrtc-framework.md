@@ -1,13 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
-
 ## What is WebRTC
 
 WebRTC (Web Real-Time Communication) is a browser-based technology for real-time multimedia communication. It is designed to give web browsers real-time communication capabilities. By encapsulating those capabilities and exposing them to web application developers as JavaScript APIs, it lets developers quickly build browser-based real-time audio and video applications with HTML tags and JavaScript APIs, without relying on any third-party plugins. The technology turns the web browser into a general-purpose platform for real-time audio, video, and data communication across all user devices, such as mobile smart terminals and personal computers. Before WebRTC, multimedia communication services in web browsers were built on specific browser plugins (such as Adobe Flash Player), because the HTTP protocol that browsers rely on is a connectionless protocol: the browser connects to the server, downloads a file, disconnects, and then displays the received file. As a result, the browser cannot exchange data with the server dynamically in real time. The connectionless nature of HTTP meant that services that need real-time communication (such as chat) could only be implemented by periodically accessing the server (that is, by polling). When user traffic increased, this approach consumed server resources heavily and seriously affected server performance.

@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 I recently started using the blog feature on Github.io, and it is excellent.
 However, I accidentally ran into a pitfall where images disappeared. I am recording it here so others can avoid it.
 We know that Windows is case-insensitive. Therefore, image files committed to Git can be correctly recognized and previewed in Markdown whether the extension is png or uppercase PNG.

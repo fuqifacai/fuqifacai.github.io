@@ -345,6 +345,62 @@
     sync();
   }
 
+  function initHomeFilters() {
+    var pills = $("[data-home-filters]");
+    var list = $("[data-home-posts]");
+    if (!pills || !list) return;
+    var buttons = $all("[data-tag]", pills);
+    var items = $all(".post-card", list);
+    var empty = $("[data-home-empty]", list);
+    var archiveLink = $("[data-home-archive]");
+    var limit = 10;
+
+    function canonicalTag(tag) {
+      if (!tag) return "";
+      var match = buttons.filter(function (btn) {
+        var zh = btn.getAttribute("data-tag") || "";
+        var en = btn.getAttribute("data-tag-en") || "";
+        return zh === tag || en === tag || zh.toLowerCase() === tag.toLowerCase() || en.toLowerCase() === tag.toLowerCase();
+      })[0];
+      return match ? (match.getAttribute("data-tag") || "") : tag;
+    }
+
+    function apply(tag) {
+      tag = canonicalTag(tag);
+      buttons.forEach(function (btn) {
+        btn.classList.toggle("is-active", (btn.getAttribute("data-tag") || "") === tag);
+      });
+      var shown = 0;
+      items.forEach(function (item) {
+        var itemTags = (item.getAttribute("data-tags") || "").split(",").map(function (value) {
+          return value.trim();
+        });
+        var itemTagsEn = (item.getAttribute("data-tags-en") || "").split(",").map(function (value) {
+          return value.trim();
+        });
+        var match = !tag || itemTags.indexOf(tag) !== -1 || itemTagsEn.indexOf(tag) !== -1;
+        var show = match && shown < limit;
+        if (show) shown += 1;
+        item.classList.toggle("is-hidden", !show);
+      });
+      if (empty) empty.hidden = shown !== 0;
+      if (archiveLink) {
+        var href = "/archive/";
+        if (tag) href += "?tag=" + encodeURIComponent(tag);
+        archiveLink.setAttribute("href", href);
+        keepLangOnLinks(currentLang());
+      }
+    }
+
+    pills.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-tag]");
+      if (!btn) return;
+      apply(btn.getAttribute("data-tag") || "");
+    });
+
+    apply("");
+  }
+
   function initArchive() {
     var tags = $("[data-archive-tags]");
     var list = $("[data-archive-list]");
@@ -485,6 +541,7 @@
   initCodeCopy();
   initToc();
   initBackToTop();
+  initHomeFilters();
   initArchive();
   initLang();
   initReadProgress();

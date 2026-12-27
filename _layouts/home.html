@@ -85,12 +85,70 @@ layout: default
 </section>
 {% endif %}
 
+{% assign series_webrtc = 0 %}
+{% assign series_rag = 0 %}
+{% assign series_llm = 0 %}
+{% assign series_aigc = 0 %}
+{% for post in site.posts %}
+    {% if post.tags contains 'WebRTC' %}{% assign series_webrtc = series_webrtc | plus: 1 %}{% endif %}
+    {% if post.tags contains 'RAG' %}{% assign series_rag = series_rag | plus: 1 %}{% endif %}
+    {% if post.tags contains '本地大模型' %}{% assign series_llm = series_llm | plus: 1 %}{% endif %}
+    {% if post.tags contains 'AIGC' %}{% assign series_aigc = series_aigc | plus: 1 %}{% endif %}
+{% endfor %}
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2><span class="i18n-zh">技术专题</span><span class="i18n-en">Technical Series</span></h2>
+            <p><span class="i18n-zh">按专题进入归档，快速浏览同一方向的文章。</span><span class="i18n-en">Open a series in the archive to browse posts on the same topic.</span></p>
+        </div>
+        <div class="series-grid">
+            <a class="series-card" href="{{ '/archive/' | relative_url }}?tag={{ 'WebRTC' | url_encode }}">
+                <span class="work-kicker">WebRTC</span>
+                <h3><span class="i18n-zh">WebRTC 云渲染与流式架构</span><span class="i18n-en">WebRTC Cloud Rendering &amp; Streaming</span></h3>
+                <p><span class="i18n-zh">从基础框架到云渲染与流式传输的架构笔记。</span><span class="i18n-en">Architecture notes from the WebRTC framework to cloud rendering and streaming.</span></p>
+                <span class="series-foot">
+                    <span class="series-count"><span class="i18n-zh">{{ series_webrtc }} 篇</span><span class="i18n-en">{{ series_webrtc }} posts</span></span>
+                    <span class="work-arrow" aria-hidden="true">→</span>
+                </span>
+            </a>
+            <a class="series-card" href="{{ '/archive/' | relative_url }}?tag={{ 'RAG' | url_encode }}">
+                <span class="work-kicker">RAG</span>
+                <h3><span class="i18n-zh">RAG 与 AI Agent 工程实战</span><span class="i18n-en">RAG &amp; AI Agent Engineering</span></h3>
+                <p><span class="i18n-zh">检索增强生成、框架对比与多用户会话实践。</span><span class="i18n-en">Retrieval-augmented generation, framework comparisons, and multi-user session practice.</span></p>
+                <span class="series-foot">
+                    <span class="series-count"><span class="i18n-zh">{{ series_rag }} 篇</span><span class="i18n-en">{{ series_rag }} posts</span></span>
+                    <span class="work-arrow" aria-hidden="true">→</span>
+                </span>
+            </a>
+            <a class="series-card" href="{{ '/archive/' | relative_url }}?tag={{ '本地大模型' | url_encode }}">
+                <span class="work-kicker"><span class="i18n-zh">本地大模型</span><span class="i18n-en">Local LLMs</span></span>
+                <h3><span class="i18n-zh">本地大模型与 Ollama 实战</span><span class="i18n-en">Local LLMs &amp; Ollama</span></h3>
+                <p><span class="i18n-zh">个人大模型部署、Ollama 配置与模型对比。</span><span class="i18n-en">Personal LLM deployment, Ollama setup, and model comparisons.</span></p>
+                <span class="series-foot">
+                    <span class="series-count"><span class="i18n-zh">{{ series_llm }} 篇</span><span class="i18n-en">{{ series_llm }} posts</span></span>
+                    <span class="work-arrow" aria-hidden="true">→</span>
+                </span>
+            </a>
+            <a class="series-card" href="{{ '/archive/' | relative_url }}?tag={{ 'AIGC' | url_encode }}">
+                <span class="work-kicker">AIGC</span>
+                <h3><span class="i18n-zh">AIGC 与工程工具实践</span><span class="i18n-en">AIGC &amp; Engineering Tools</span></h3>
+                <p><span class="i18n-zh">图像、视频、数字人与相关工程工具实践。</span><span class="i18n-en">Hands-on notes on image, video, digital humans, and related tools.</span></p>
+                <span class="series-foot">
+                    <span class="series-count"><span class="i18n-zh">{{ series_aigc }} 篇</span><span class="i18n-en">{{ series_aigc }} posts</span></span>
+                    <span class="work-arrow" aria-hidden="true">→</span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
 <section class="section section-posts">
     <div class="wrap home-layout">
         <div class="post-list">
             <div class="section-head">
                 <h2><span class="i18n-zh">最新文章</span><span class="i18n-en">Latest posts</span></h2>
-                <a href="{{ '/archive/' | relative_url }}"><span class="i18n-zh">查看全部归档 →</span><span class="i18n-en">View all in Archive →</span></a>
+                <a href="{{ '/archive/' | relative_url }}" data-home-archive><span class="i18n-zh">查看全部归档 →</span><span class="i18n-en">View all in Archive →</span></a>
             </div>
             {{ content }}
         </div>

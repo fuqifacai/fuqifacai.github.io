@@ -5,8 +5,6 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - SD
-    - VAE
     - AIGC
 i18n_en: i18n/posts/2025-01-10-stablediffusion-vae.md
 title_en: "What Is the VAE in Stable Diffusion, and What Is It For?"

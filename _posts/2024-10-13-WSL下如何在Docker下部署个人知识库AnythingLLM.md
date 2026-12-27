@@ -5,8 +5,8 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - AIGC
     - RAG
+    - 本地大模型
 i18n_en: i18n/posts/2024-10-13-wsl-docker-anythingllm.md
 title_en: "How to Deploy a Personal Knowledge Base with AnythingLLM in Docker on WSL"
 ---

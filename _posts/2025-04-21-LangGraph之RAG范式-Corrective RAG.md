@@ -5,10 +5,8 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - AI Agent
     - RAG
-    - LangGraph
-    - Corrective RAG
+    - AI Agent
 i18n_en: i18n/posts/2025-04-21-langgraph-corrective-rag.md
 title_en: "LangGraph RAG Pattern: Corrective RAG"
 ---

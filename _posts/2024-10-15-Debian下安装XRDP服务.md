@@ -5,8 +5,7 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - Debian
-    - XRDP
+    - 工程实践
 i18n_en: i18n/posts/2024-10-15-debian-xrdp.md
 title_en: "Installing the XRDP Service on Debian"
 ---

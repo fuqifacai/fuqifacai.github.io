@@ -5,9 +5,7 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - Ollama
-    - LLM
-    - Deepseek
+    - 本地大模型
 i18n_en: i18n/posts/2025-02-11-hot-mom-8-deepseek-compare.md
 title_en: "Hot Mom's Ambition 8 — Comparing DeepSeek-r1 and DeepSeek-v3 in Use"
 ---

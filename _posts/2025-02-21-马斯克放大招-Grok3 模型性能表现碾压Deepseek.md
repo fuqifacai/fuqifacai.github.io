@@ -5,11 +5,7 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - Ollama
-    - LLM
-    - Grok3
-    - 马斯克
-    - Deepseek
+    - 本地大模型
 i18n_en: i18n/posts/2025-02-21-grok3-vs-deepseek.md
 title_en: "Musk's Big Move: Grok 3 Performance Outclasses DeepSeek"
 ---

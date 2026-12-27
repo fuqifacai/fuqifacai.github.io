@@ -3,8 +3,32 @@ layout: home
 description: "「莫愁千里路，自有到来风」"
 ---
 
-{% for post in site.posts limit: 5 %}
-<article class="post-card">
+<div class="home-filters tags" data-home-filters role="toolbar" aria-label="按专题筛选文章" data-aria-zh="按专题筛选文章" data-aria-en="Filter posts by topic">
+    <button class="tag is-active" type="button" data-tag=""><span class="i18n-zh">全部</span><span class="i18n-en">All</span></button>
+    <button class="tag" type="button" data-tag="WebRTC" data-tag-en="WebRTC &amp; Streaming"><span class="i18n-zh">WebRTC</span><span class="i18n-en">WebRTC</span></button>
+    <button class="tag" type="button" data-tag="RAG" data-tag-en="RAG"><span class="i18n-zh">RAG</span><span class="i18n-en">RAG</span></button>
+    <button class="tag" type="button" data-tag="AI Agent" data-tag-en="AI Agent"><span class="i18n-zh">AI Agent</span><span class="i18n-en">AI Agent</span></button>
+    <button class="tag" type="button" data-tag="本地大模型" data-tag-en="Local LLMs"><span class="i18n-zh">本地大模型</span><span class="i18n-en">Local LLMs</span></button>
+    <button class="tag" type="button" data-tag="AIGC" data-tag-en="AIGC"><span class="i18n-zh">AIGC</span><span class="i18n-en">AIGC</span></button>
+    <button class="tag" type="button" data-tag="工程实践" data-tag-en="Engineering"><span class="i18n-zh">工程实践</span><span class="i18n-en">Engineering</span></button>
+</div>
+
+<div class="home-post-list" data-home-posts>
+{% for post in site.posts %}
+{% assign raw_tags = '' %}
+{% assign raw_tags_en = '' %}
+{% for tag in post.tags %}
+    {% assign tag_name = tag | strip %}
+    {% assign tag_en = site.data.tag_labels[tag_name] | default: tag_name %}
+    {% if forloop.last %}
+        {% assign raw_tags = raw_tags | append: tag_name %}
+        {% assign raw_tags_en = raw_tags_en | append: tag_en %}
+    {% else %}
+        {% assign raw_tags = raw_tags | append: tag_name | append: ',' %}
+        {% assign raw_tags_en = raw_tags_en | append: tag_en | append: ',' %}
+    {% endif %}
+{% endfor %}
+<article class="post-card{% if forloop.index > 10 %} is-hidden{% endif %}" data-tags="{{ raw_tags | escape }}" data-tags-en="{{ raw_tags_en | escape }}">
     <a href="{{ post.url | relative_url }}">
         <h3>
             <span class="i18n-zh" lang="zh-CN">{{ post.title }}</span>
@@ -41,3 +65,5 @@ description: "「莫愁千里路，自有到来风」"
     </p>
 </article>
 {% endfor %}
+<p class="home-empty" data-home-empty hidden><span class="i18n-zh">这个专题下暂时没有文章。</span><span class="i18n-en">No posts in this topic yet.</span></p>
+</div>

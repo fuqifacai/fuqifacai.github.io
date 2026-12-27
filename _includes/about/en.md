@@ -12,6 +12,22 @@ I look forward to the day when AI/SI replaces humanity.
 
 E-mail: Chris@51arena.com
 
+# Career Highlights & Patent
+
+## Invention patent
+
+Invention patent *Method, Apparatus, and Storage Medium for Medical Image Transmission* (Patent No. `CN117727431A`) for commercial WebRTC cloud rendering and streaming.
+
+## Technical and leadership highlights
+
+- 20+ years in software, 3D engine, and game R&D; 10+ years in engineering leadership as Technical Director, Corporate Software Architecture Expert, and CTO, with 0-to-100 team building and 50+ cross-functional team management experience across Tencent (IEG), Activision Blizzard (Shanghai), Unigine China, United Imaging Healthcare, and AI startups.
+- Deep hands-on architecture across AI / AIGC / AI Agents, including a proprietary `Qt + C++ + llama.cpp` local LLM runtime, 3D engines (`Unigine`, `Unity3D`, `Unreal Engine`, `Cocos2d-x`), and WebRTC cloud rendering.
+
+## Education
+
+- MBA, Nankai University & Flinders University (Australia)
+- B.S. in Computer Science and Technology, Shanghai Normal University
+
 Flagship platforms
 
 AntiEntropy: <a href="https://www.51garena.com">51garena.com</a>

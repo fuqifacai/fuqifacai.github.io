@@ -5,9 +5,8 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - C#
-    - IP2Region
-    - DB
+    - 数据库与工具
+    - 工程实践
 i18n_en: i18n/posts/2025-01-22-csharp-ip2region.md
 title_en: "How to Use IP2Region in C# to Look Up the Location of an IP Address"
 ---

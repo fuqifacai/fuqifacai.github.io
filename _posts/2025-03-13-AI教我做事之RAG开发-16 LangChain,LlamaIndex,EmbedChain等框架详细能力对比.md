@@ -5,13 +5,8 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - AI Agent
     - RAG
-    - Grok
-    - AI教我做事
-    - LangChain
-    - LlamaIndex
-    - EmbedChain
+    - AI Agent
 i18n_en: i18n/posts/2025-03-13-rag-16-framework-compare.md
 title_en: "AI Teaches Me RAG Development 16: Detailed Capability Comparison of LangChain, LlamaIndex, EmbedChain, and Other Frameworks"
 ---

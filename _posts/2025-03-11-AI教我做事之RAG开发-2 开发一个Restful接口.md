@@ -5,10 +5,8 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - AI Agent
     - RAG
-    - Grok
-    - AI教我做事
+    - AI Agent
 i18n_en: i18n/posts/2025-03-11-rag-2-restful.md
 title_en: "AI Teaches Me RAG Development 2: Building a RESTful API"
 ---

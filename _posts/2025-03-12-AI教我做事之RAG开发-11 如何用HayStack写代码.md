@@ -5,11 +5,8 @@ author:       "Ramendeus"
 header-style: text
 catalog:      true
 tags:
-    - AI Agent
     - RAG
-    - Grok
-    - AI教我做事
-    - HayStack
+    - AI Agent
 i18n_en: i18n/posts/2025-03-12-rag-11-haystack.md
 title_en: "AI Teaches Me RAG Development 11: How to Write Code with HayStack"
 ---

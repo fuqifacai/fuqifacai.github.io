@@ -1,4 +1,4 @@
-## AI Teaches Me RAG Development 10: How to Write Code with LlamaIndex. Main features of this article:
+## AI Teaches Me RAG Development 10: How to Write Code with LlamaIndex
 
 
 ## Main features of this article:

@@ -14,13 +14,6 @@ title_en: "Installing the XRDP Service on Debian"
 [访问 2img.ai 官网以获取更多AI/AIGC信息](https://2img.ai)
 [访问 个人技术博客: fuqifacai.github.io](https://fuqifacai.github.io)
 
-本文大部分配图使用微信小程序【字形绘梦】免费生成。
-![](/img/小程序码.png)
-
-AIGC技术讨论群
-![](/img/RA群永久二维码.png)
-
-
 1 什么是RDP
 什么是远程桌面协议（RDP）？
 远程桌面协议 (RDP) 指的是用于远程使用桌面计算机的协议或技术标准。远程桌面软件可以使用几种不同的协议，如 RDP、独立计算架构 (ICA) 和虚拟网络计算 (VNC) 等，但 RDP 是最常用的协议。RDP 最初由微软公司发布，可用于大多数 Windows 操作系统，但 Mac 操作系统也提供相应的支持。

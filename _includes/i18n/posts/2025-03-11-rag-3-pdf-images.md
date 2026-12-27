@@ -11,8 +11,6 @@ In a RAG system, parsing images in a PDF usually involves the following steps:
 3.  **Image content analysis**: Use OCR (optical character recognition) to extract text from the images, or use image recognition techniques to analyze the image content.
 4.  **Integrate into RAG**: Feed the extracted content as context into the RAG retrieval and generation flow.
 
-![AI Teaches Me RAG Development 3: How to Parse Images in PDFs](https://www.shxcj.com/wp-content/uploads/2025/03/32bd218c-5a73-40af-ba1c-c961e1b0260a.png)
-
 ## Complete usable code
 
 ```
@@ -240,4 +238,3 @@ download binary from [https://github.com/UB-Mannheim/tesseract/wiki](https://git
 
 This DEMO can parse images. However, the quality of the strings read from the images is not very good.
 
-![AI Teaches Me RAG Development 3: How to Parse Images in PDFs](https://www.shxcj.com/wp-content/uploads/2025/03/46f10ea8-9c94-4c85-bca2-bce5eb2050a1.png)

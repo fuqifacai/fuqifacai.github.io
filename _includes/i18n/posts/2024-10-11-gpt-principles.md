@@ -1,10 +1,5 @@
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
 What Is GPT
 ChatGPT is built on OpenAI's GPT (Generative Pre-trained Transformer) architecture. It is a deep learning model designed for natural language processing tasks.
 The latest GPT version as of this article is GPT-4o, where the "o" stands for "omni." This means that, in addition to accepting text input, it can natively understand audio and image input—and can reply with any combination of text, images, and audio. The key point here is that all of this is done by a single model, rather than by multiple independent models working together.

@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 Lately the ability of AI to generate video really keeps growing every day, and I always feel I cannot keep up with the high-speed momentum of AIGC.
 This article tries to share content in as much detail as possible. I analyzed each item myself; if there are any errors, please contact the author at any time.
 The screenshots, or rather the illustrations, in this article were all made with the WeChat mini program PhotoTalk

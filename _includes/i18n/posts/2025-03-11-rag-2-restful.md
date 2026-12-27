@@ -7,8 +7,6 @@ We encapsulate the previous RAG content into a service, and we want the outside 
 
 So we need to embed a web server, which Python can get done quickly.
 
-![AI Teaches Me RAG Development 2: Building a RESTful API](https://www.shxcj.com/wp-content/uploads/2025/03/14bb1b8d-26fc-40f9-9058-0655408ad26c.png)
-
 ## 1 The full code is as follows
 
 ```

@@ -1,12 +1,6 @@
 [Visit the 2img.ai site for more AI/AIGC information](https://2img.ai)
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 ## Hot Mom's Ambition 1 -- Deploying a Personal LLM Stack
 
 We know that Ollama is an open-source large-model framework. In this article, we will deploy our own local large model plus a streamlined UI access framework, and implement a local GPT system.

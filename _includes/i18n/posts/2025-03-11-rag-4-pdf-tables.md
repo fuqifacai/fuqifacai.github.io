@@ -4,8 +4,6 @@
 +   After extracting a table, convert each row of data into a string with column names, which makes retrieval easier for a RAG system.
 +   You may need to install Ghostscript separately, depending on the complexity of the PDF.
 
-![AI Teaches Me RAG Development 4: How to Handle Table Data in PDF Files](https://www.shxcj.com/wp-content/uploads/2025/03/7be35001-f5d3-4615-9eb6-ca2e2cdd14ac.png)
-
 ## 1 Steps for extracting tables
 
 First, make sure the Camelot and pandas libraries are installed. You can install them with the following command:
@@ -281,4 +279,3 @@ if __name__ == "__main__":
 +   **Dependency issues**: Camelot may require Ghostscript. If installation fails, you can refer to [Camelot Py | Anaconda.org](https://anaconda.org/conda-forge/camelot-py) and install it with conda.
 +   **Extraction accuracy**: For complex PDFs, extraction results may be imperfect. You can adjust the pages parameter (for example pages=’1-3′) or check the results manually.
 
-![AI Teaches Me RAG Development 4: How to Handle Table Data in PDF Files](https://www.shxcj.com/wp-content/uploads/2025/03/2fd4169d-c5d7-40cb-ac32-38f257f7aa87.png)

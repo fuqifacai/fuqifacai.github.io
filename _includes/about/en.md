@@ -46,7 +46,6 @@ Demystifying WebRTC
 Get more free AIGC materials and tools
 including AI Agent, RAG, AI video, ComfyUI, and related production workflows
 Paragoger training camp
-<img src="/img/RA群永久二维码.png" width="300" height="400" alt="Paragoger training camp" />
 
 Unigine China technical group: 315210314
 

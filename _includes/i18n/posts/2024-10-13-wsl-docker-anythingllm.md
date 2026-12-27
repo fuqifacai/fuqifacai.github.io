@@ -3,12 +3,6 @@
 I recently found that using WSL is very convenient. You can avoid installing Linux on a physical machine, and you can also avoid wasting extra space. So I plan to deploy a personal knowledge base system on the local network. In this way, I can build a powerful knowledge and large-model system and truly make use of AI capabilities.
 [Visit the personal tech blog: fuqifacai.github.io](https://fuqifacai.github.io)
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
-
 First, install WSL
 To install WSL, a typical tutorial is to open CMD or PowerShell as administrator and run the command
 Wsl --install

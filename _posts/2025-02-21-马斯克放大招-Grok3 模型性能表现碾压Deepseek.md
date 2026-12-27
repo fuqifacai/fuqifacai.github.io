@@ -43,10 +43,6 @@ title_en: "Musk's Big Move: Grok 3 Performance Outclasses DeepSeek"
 
 相关配图由微信小程序【字形绘梦】免费生成，直接扫码进入免费使用
 
-![马斯克放大招-Grok3 模型性能表现碾压Deepseek](https://www.shxcj.com/wp-content/uploads/2025/02/2025021815162543-706x1024.png)
-
-![马斯克放大招-Grok3 模型性能表现碾压Deepseek](https://www.shxcj.com/wp-content/uploads/2025/02/2025021815162543-706x1024.png)
-
 模型详细信息
 ======
 

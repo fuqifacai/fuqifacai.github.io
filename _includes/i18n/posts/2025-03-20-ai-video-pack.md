@@ -14,8 +14,6 @@ Take action now and explore these free AIGC AI video-making resources! With no c
 
 Join the group to get the complete AI video-making pack, free download link
 
-![AI Video Making 1: Free Local All-in-One AI Video Production Pack](https://www.shxcj.com/wp-content/uploads/2025/03/9e9509fe-259a-43d7-a089-88ce5e1abff9.png)
-
 Baidu Netdisk: download and use directly, one-click complete pack
 
 The complete pack includes all the large models, small models, LoRA models, unet models, and so on that you need. So you need a large enough hard drive.

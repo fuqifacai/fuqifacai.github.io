@@ -5,11 +5,6 @@ Earlier, when we were comparing and analyzing the capabilities of the various la
 
 Considering that the v3 version seems more powerful, let's do a comparison.
 
-Most illustrations in this article were generated for free with the WeChat mini program PhotoTalk.
-![](/img/小程序码.png)
-
-AIGC technical discussion group
-![](/img/RA群永久二维码.png)
 Summary first:
 
 1.  r1 performs better than v3 on some content.
@@ -116,4 +111,3 @@ Even the excessive content affected the final efficiency and decision-making. If
 v3: The code quality is very good. It can be compared with Microsoft's phi4. So it seems that, as far as code is concerned, the full V3 version wins by a lot.
 
 More technical information: join the group
-![RA technical group](/img/RA群永久二维码.png)

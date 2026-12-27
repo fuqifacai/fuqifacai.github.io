@@ -48,7 +48,6 @@ WebRTC技术揭秘
 获取更多AIGC免费资料和工具
 包括AI Agent, RGA , AI视频,ComfyUI  等制作工艺
 Paragoger衍生者训练营
-<img src="/img/RA群永久二维码.png" width="300" height="400" alt="Paragoger衍生者训练营" />
 
 Unigine中国技术群:315210314
 
